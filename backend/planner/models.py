@@ -1,0 +1,52 @@
+from django.conf import settings
+from django.db import models
+
+
+class Transaction(models.Model):
+    class Source(models.TextChoices):
+        MANUAL_UPLOAD = "manual_upload", "Manual Upload"
+        MONOBANK = "monobank", "Monobank"
+        PRIVATBANK = "privatbank", "PrivatBank"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="transactions")
+    source = models.CharField(max_length=32, choices=Source.choices)
+    external_id = models.CharField(max_length=128, blank=True)
+    booked_at = models.DateField()
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    merchant = models.CharField(max_length=255)
+    category = models.CharField(max_length=80)
+    notes = models.TextField(blank=True)
+    raw_payload = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-booked_at", "-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "source", "external_id"],
+                condition=~models.Q(external_id=""),
+                name="unique_transaction_external_id_per_user_source",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} {self.category} {self.amount}"
+
+
+class ForecastRun(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="forecast_runs")
+    planning_period = models.CharField(max_length=16)
+    horizon_days = models.PositiveIntegerField()
+    remaining_balance = models.DecimalField(max_digits=12, decimal_places=2)
+    payday = models.DateField(null=True, blank=True)
+    summary = models.TextField()
+    forecast_table = models.JSONField(default=list, blank=True)
+    metrics = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.user} {self.planning_period} {self.remaining_balance}"
