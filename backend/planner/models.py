@@ -6,7 +6,6 @@ class Transaction(models.Model):
     class Source(models.TextChoices):
         MANUAL_UPLOAD = "manual_upload", "Manual Upload"
         MONOBANK = "monobank", "Monobank"
-        PRIVATBANK = "privatbank", "PrivatBank"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="transactions")
     source = models.CharField(max_length=32, choices=Source.choices)
@@ -50,3 +49,30 @@ class ForecastRun(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} {self.planning_period} {self.remaining_balance}"
+
+
+class UserForecastModel(models.Model):
+    class Status(models.TextChoices):
+        UNINITIALIZED = "uninitialized", "Uninitialized"
+        PENDING = "pending", "Pending"
+        TRAINING = "training", "Training"
+        READY = "ready", "Ready"
+        FAILED = "failed", "Failed"
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="forecast_model")
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.UNINITIALIZED)
+    algorithm = models.CharField(max_length=64, default="xgboost_v1")
+    artifact_path = models.CharField(max_length=255, blank=True)
+    data_signature = models.CharField(max_length=255, blank=True)
+    evaluation_metrics = models.JSONField(default=dict, blank=True)
+    trained_at = models.DateTimeField(null=True, blank=True)
+    training_started_at = models.DateTimeField(null=True, blank=True)
+    last_error = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return f"{self.user} {self.status}"

@@ -1,9 +1,9 @@
 import csv
 import io
 import json
-import os
+import re
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone as dt_timezone
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Iterable
 
@@ -95,7 +95,7 @@ def _normalize_amount(raw_amount) -> Decimal | None:
     amount = Decimal(str(raw_amount))
     if amount == 0:
         return None
-    return _quantize(abs(amount))
+    return _quantize(amount)
 
 
 def _parse_date(raw_value) -> date:
@@ -104,8 +104,35 @@ def _parse_date(raw_value) -> date:
     if isinstance(raw_value, datetime):
         return raw_value.date()
     if isinstance(raw_value, (int, float)) or (isinstance(raw_value, str) and raw_value.isdigit()):
-        return datetime.fromtimestamp(int(raw_value), tz=timezone.utc).date()
-    return datetime.fromisoformat(str(raw_value)).date()
+        return datetime.fromtimestamp(int(raw_value), tz=dt_timezone.utc).date()
+
+    text_value = str(raw_value).strip()
+    if not text_value:
+        raise BudgetPlannerError("Uploaded transaction is missing a usable date.")
+
+    normalized_value = text_value.replace("Z", "+00:00")
+    try:
+        return datetime.fromisoformat(normalized_value).date()
+    except ValueError:
+        pass
+
+    supported_formats = (
+        "%d/%m/%Y",
+        "%d.%m.%Y",
+        "%d-%m-%Y",
+        "%Y/%m/%d",
+        "%Y.%m.%d",
+        "%m/%d/%Y",
+        "%m-%d-%Y",
+    )
+
+    for date_format in supported_formats:
+        try:
+            return datetime.strptime(text_value, date_format).date()
+        except ValueError:
+            continue
+
+    raise BudgetPlannerError(f"Unsupported date format: {text_value}. Use YYYY-MM-DD or DD/MM/YYYY.")
 
 
 def parse_uploaded_transactions(file_name: str, content: bytes) -> list[dict]:
@@ -119,6 +146,59 @@ def parse_uploaded_transactions(file_name: str, content: bytes) -> list[dict]:
             payload = payload.get("transactions", [])
         return [_normalize_upload_row(row) for row in payload]
     raise BudgetPlannerError("Unsupported file format. Upload CSV or JSON.")
+
+
+def _monobank_client_info(token: str) -> dict:
+    headers = {"X-Token": token}
+    response = requests.get("https://api.monobank.ua/personal/client-info", headers=headers, timeout=20)
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict):
+        raise BudgetPlannerError("Unexpected Monobank response.")
+    return payload
+
+
+def _currency_label(code: int | None) -> str:
+    return {
+        980: "UAH",
+        840: "USD",
+        978: "EUR",
+    }.get(code, str(code) if code is not None else "N/A")
+
+
+def fetch_monobank_accounts(token: str) -> list[dict]:
+    payload = _monobank_client_info(token)
+    accounts = payload.get("accounts", [])
+    normalized = []
+
+    for account in accounts:
+        masked_pans = [str(masked) for masked in account.get("maskedPan", []) if masked]
+        pan_suffix = masked_pans[0] if masked_pans else "Card"
+        currency = _currency_label(account.get("currencyCode"))
+        account_type = str(account.get("type") or "Card").strip()
+        normalized.append(
+            {
+                "id": str(account.get("id") or ""),
+                "label": f"{account_type} • {pan_suffix} • {currency}",
+                "type": account_type,
+                "currency": currency,
+                "masked_pan": masked_pans,
+                "iban": str(account.get("iban") or ""),
+            }
+        )
+
+    for account in normalized:
+        pan_suffix = account["masked_pan"][0] if account["masked_pan"] else "Card"
+        account["label"] = f'{account["type"]} | {pan_suffix} | {account["currency"]}'
+
+    return [account for account in normalized if account["id"]]
+
+
+def _clean_monobank_description(raw_description: str | None) -> str:
+    description = str(raw_description or "").strip()
+    if not description:
+        return "Monobank transaction"
+    return re.sub(r"^Від:\s*", "", description, flags=re.IGNORECASE).strip() or "Monobank transaction"
 
 
 def _normalize_upload_row(row: dict) -> dict:
@@ -140,11 +220,13 @@ def _normalize_upload_row(row: dict) -> dict:
     }
 
 
+def _strip_sender_prefix(description: str) -> str:
+    return re.sub(r"^\u0412\u0456\u0434:\s*", "", description, flags=re.IGNORECASE).strip() or "Monobank transaction"
+
+
 def fetch_monobank_transactions(token: str, from_date: date, to_date: date, account_id: str | None = None) -> list[dict]:
     headers = {"X-Token": token}
-    client_response = requests.get("https://api.monobank.ua/personal/client-info", headers=headers, timeout=20)
-    client_response.raise_for_status()
-    accounts = client_response.json().get("accounts", [])
+    accounts = _monobank_client_info(token).get("accounts", [])
     resolved_account = account_id or "0"
     if account_id is None and accounts:
         resolved_account = accounts[0]["id"]
@@ -160,61 +242,18 @@ def fetch_monobank_transactions(token: str, from_date: date, to_date: date, acco
     items = statement_response.json()
     normalized = []
     for item in items:
-        amount = Decimal(str(item.get("amount", 0))) / Decimal("100")
-        if amount >= 0:
+        raw_amount = Decimal(str(item.get("amount", 0))) / Decimal("100")
+        normalized_amount = _quantize(raw_amount)
+        if normalized_amount == 0:
             continue
-        description = item.get("description") or item.get("comment") or "Monobank transaction"
+        description = _strip_sender_prefix(_clean_monobank_description(item.get("description") or item.get("comment")))
         normalized.append(
             {
                 "external_id": item.get("id", ""),
                 "booked_at": _parse_date(item.get("time")),
-                "amount": _quantize(abs(amount)),
+                "amount": normalized_amount,
                 "merchant": description[:255],
                 "category": infer_category(description, item.get("mcc")),
-                "notes": item.get("comment") or "",
-                "raw_payload": item,
-            }
-        )
-    return normalized
-
-
-def fetch_privatbank_transactions(
-    token: str,
-    from_date: date,
-    to_date: date,
-    endpoint_url: str | None = None,
-) -> list[dict]:
-    resolved_endpoint = endpoint_url or os.getenv("PRIVATBANK_TRANSACTIONS_URL")
-    if not resolved_endpoint:
-        raise BudgetPlannerError(
-            "PrivatBank sync requires PRIVATBANK_TRANSACTIONS_URL or an endpoint_url in the request."
-        )
-
-    response = requests.get(
-        resolved_endpoint,
-        headers={"Authorization": f"Bearer {token}"},
-        params={"date_from": from_date.isoformat(), "date_to": to_date.isoformat()},
-        timeout=20,
-    )
-    response.raise_for_status()
-    payload = response.json()
-    items = payload.get("transactions") if isinstance(payload, dict) else payload
-    normalized = []
-    for item in items:
-        direction = str(item.get("direction") or item.get("type") or "").lower()
-        raw_amount = Decimal(str(item.get("amount") or item.get("sum") or 0))
-        if raw_amount == 0:
-            continue
-        if raw_amount > 0 and direction not in {"debit", "expense", "outgoing"}:
-            continue
-        description = item.get("description") or item.get("merchant") or "PrivatBank transaction"
-        normalized.append(
-            {
-                "external_id": str(item.get("id") or item.get("transactionId") or ""),
-                "booked_at": _parse_date(item.get("date") or item.get("time") or timezone.now().date()),
-                "amount": _quantize(abs(raw_amount)),
-                "merchant": description[:255],
-                "category": item.get("category") or infer_category(description),
                 "notes": item.get("comment") or "",
                 "raw_payload": item,
             }
@@ -256,13 +295,13 @@ def resolve_horizon_days(planning_period: str, payday: date | None) -> int:
     if planning_period == "month":
         next_month = (today.replace(day=28) + timedelta(days=4)).replace(day=1)
         return max(1, (next_month - today).days)
-    return 7
+    return max(1, 8 - today.isoweekday())
 
 
 def _history_snapshot(user) -> tuple[list[Transaction], int]:
     start_date = timezone.localdate() - timedelta(days=90)
     txns = list(
-        Transaction.objects.filter(user=user, booked_at__gte=start_date).order_by("-booked_at", "-created_at")
+        Transaction.objects.filter(user=user, booked_at__gte=start_date, amount__lt=0).order_by("-booked_at", "-created_at")
     )
     active_days = len({txn.booked_at for txn in txns})
     return txns, active_days
@@ -278,7 +317,7 @@ def _build_category_projection(transactions: list[Transaction], horizon_days: in
         bucket = "recent" if txn.booked_at >= recent_cutoff else "older"
         if txn.booked_at < older_cutoff:
             continue
-        grouped[txn.category][bucket] += txn.amount
+        grouped[txn.category][bucket] += abs(txn.amount)
 
     if not grouped:
         return {}
@@ -326,9 +365,20 @@ def _rebalance_projection(projection: dict[str, Decimal], spendable_balance: Dec
 
 
 def build_forecast(user, remaining_balance: Decimal, planning_period: str, payday: date | None = None) -> ForecastRun:
+    return build_forecast_with_projection(user, remaining_balance, planning_period, payday)
+
+
+def build_forecast_with_projection(
+    user,
+    remaining_balance: Decimal,
+    planning_period: str,
+    payday: date | None = None,
+    projection_override: dict[str, Decimal] | None = None,
+    model_meta: dict | None = None,
+) -> ForecastRun:
     horizon_days = resolve_horizon_days(planning_period, payday)
-    transactions, active_days = _history_snapshot(user)
-    history_projection = _build_category_projection(transactions, horizon_days)
+    transactions, _active_days = _history_snapshot(user)
+    history_projection = projection_override or _build_category_projection(transactions, horizon_days)
     if not history_projection:
         history_projection = _default_projection(remaining_balance)
 
@@ -346,9 +396,7 @@ def build_forecast(user, remaining_balance: Decimal, planning_period: str, payda
     historical_daily_average = _quantize(projected_total / Decimal(horizon_days)) if horizon_days else Decimal("0")
     gap = _quantize(remaining_balance - projected_total)
 
-    confidence_seed = min(len(transactions), 60) / 60 if transactions else 0.25
-    activity_seed = min(active_days, 30) / 30 if active_days else 0.25
-    confidence = round(((confidence_seed * 0.7) + (activity_seed * 0.3)) * 100)
+    evaluation_metrics = model_meta.get("evaluation_metrics", {}) if model_meta else {}
 
     table = []
     for category, amount in sorted(adjusted_projection.items(), key=lambda item: item[1], reverse=True):
@@ -378,6 +426,9 @@ def build_forecast(user, remaining_balance: Decimal, planning_period: str, payda
             f"The plan preserves a {buffer_amount:.2f} buffer and funds the categories you use most."
         )
 
+    if model_meta and model_meta.get("algorithm"):
+        summary = f"{summary} Forecast generated with your personal {model_meta['algorithm']} model."
+
     metrics = {
         "remaining_balance": float(_quantize(remaining_balance)),
         "historical_daily_average": float(historical_daily_average),
@@ -385,7 +436,7 @@ def build_forecast(user, remaining_balance: Decimal, planning_period: str, payda
         "projected_total_from_history": float(_quantize(projected_total)),
         "recommended_total_budget": float(_quantize(adjusted_total)),
         "budget_gap": float(gap),
-        "confidence_score": confidence,
+        "evaluation_metrics": evaluation_metrics,
         "transaction_count": len(transactions),
         "horizon_days": horizon_days,
     }
