@@ -44,7 +44,6 @@ class Migration(migrations.Migration):
                         choices=[
                             ("manual_upload", "Manual Upload"),
                             ("monobank", "Monobank"),
-                            ("privatbank", "PrivatBank"),
                         ],
                         max_length=32,
                     ),

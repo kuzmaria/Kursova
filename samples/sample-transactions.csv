@@ -1,6 +1,1724 @@
 date,merchant,amount,category,notes
-2026-03-20,Silpo,-420.50,Groceries,Weekly groceries
-2026-03-21,Uber,-118.00,Transport,Trip to office
-2026-03-22,Netflix,-9.99,Subscriptions,Monthly subscription
-2026-03-24,Pharmacy Dobre,-185.30,Health,Cold medicine
-2026-03-25,Monocafe,-240.00,Dining,Coffee and lunch
+01/01/2024,Nova Systems Payroll,2774.00,Salary,Primary monthly salary
+01/01/2024,Silpo,-25.89,Groceries,Food and household shopping
+01/01/2024,Bolt,-2.17,Transport,Commute or local travel
+01/01/2024,Uber,-7.77,Transport,Commute or local travel
+02/01/2024,Apteka Dobre,-50.16,Health,Routine health purchase
+02/01/2024,Novus,-29.97,Groceries,Food and household shopping
+02/01/2024,Uklon,-5.78,Transport,Commute or local travel
+03/01/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/01/2024,Spotify,-4.99,Subscriptions,Music subscription
+03/01/2024,Google One,-2.99,Subscriptions,Cloud storage
+04/01/2024,Uber,-4.07,Transport,Commute or local travel
+04/01/2024,Kyiv Metro,-6.07,Transport,Commute or local travel
+05/01/2024,Landlord Transfer,-911.13,Housing,Monthly rent payment
+05/01/2024,ATB,-31.18,Groceries,Food and household shopping
+05/01/2024,WOG,-14.36,Transport,Commute or local travel
+05/01/2024,Monocafe,-22.21,Dining,"Coffee, lunch, or eating out"
+05/01/2024,Rozetka Games,-11.44,Leisure,Entertainment or hobby spending
+06/01/2024,Landlord Transfer,-880.51,Housing,Monthly rent payment
+06/01/2024,Metro,-86.12,Groceries,Food and household shopping
+06/01/2024,Lviv Croissants,-29.84,Dining,"Coffee, lunch, or eating out"
+06/01/2024,Lviv Croissants,-14.41,Dining,"Coffee, lunch, or eating out"
+07/01/2024,Concert UA,-21.16,Leisure,Entertainment or hobby spending
+09/01/2024,Apteka Dobre,-28.86,Health,Routine health purchase
+09/01/2024,Novus,-85.44,Groceries,Food and household shopping
+10/01/2024,Yasno Electricity,-24.69,Utilities,Utility or connectivity bill
+11/01/2024,Kyivstar,-61.71,Utilities,Utility or connectivity bill
+11/01/2024,Novus,-45.95,Groceries,Food and household shopping
+11/01/2024,Uber,-8.62,Transport,Commute or local travel
+11/01/2024,Lviv Croissants,-4.73,Dining,"Coffee, lunch, or eating out"
+12/01/2024,Lanet Internet,-92.04,Utilities,Utility or connectivity bill
+12/01/2024,Yasno Electricity,-71.17,Utilities,Utility or connectivity bill
+12/01/2024,Metro,-46.75,Groceries,Food and household shopping
+12/01/2024,WOG,-5.50,Transport,Commute or local travel
+12/01/2024,Rozetka,-81.37,Other,General shopping
+13/01/2024,ATB,-69.51,Groceries,Food and household shopping
+13/01/2024,Metro,-26.33,Groceries,Food and household shopping
+13/01/2024,Monocafe,-19.03,Dining,"Coffee, lunch, or eating out"
+13/01/2024,Concert UA,-41.76,Leisure,Entertainment or hobby spending
+13/01/2024,Dobrobut Clinic,-126.29,Health,Unexpected pharmacy or clinic expense
+14/01/2024,Concert UA,-23.46,Leisure,Entertainment or hobby spending
+15/01/2024,Consulting Transfer,567.45,Freelance,Mid-month freelance payout
+15/01/2024,Bolt,-2.17,Transport,Commute or local travel
+15/01/2024,Kyiv Metro,-3.16,Transport,Commute or local travel
+15/01/2024,Gift Transfer,121.99,Income,One-off incoming transfer
+17/01/2024,Google One,-2.99,Subscriptions,Cloud storage
+17/01/2024,Uklon,-1.73,Transport,Commute or local travel
+17/01/2024,Lviv Croissants,-15.57,Dining,"Coffee, lunch, or eating out"
+18/01/2024,Bolt,-13.01,Transport,Commute or local travel
+18/01/2024,Uber,-8.77,Transport,Commute or local travel
+19/01/2024,Metro,-36.38,Groceries,Food and household shopping
+19/01/2024,Uber,-7.12,Transport,Commute or local travel
+19/01/2024,Monocafe,-17.07,Dining,"Coffee, lunch, or eating out"
+19/01/2024,Rozetka Games,-25.20,Leisure,Entertainment or hobby spending
+20/01/2024,Novus,-59.83,Groceries,Food and household shopping
+20/01/2024,SkyUp,-218.85,Transport,Intercity or travel-related transport
+23/01/2024,Dobrobut Clinic,-30.69,Health,Routine health purchase
+23/01/2024,Silpo,-55.62,Groceries,Food and household shopping
+23/01/2024,Metro,-11.14,Groceries,Food and household shopping
+23/01/2024,Aroma Kava,-6.27,Dining,"Coffee, lunch, or eating out"
+24/01/2024,Lviv Croissants,-12.23,Dining,"Coffee, lunch, or eating out"
+24/01/2024,Puzata Hata,-6.70,Dining,"Coffee, lunch, or eating out"
+24/01/2024,Rozetka,-47.74,Other,General shopping
+25/01/2024,Puzata Hata,-6.86,Dining,"Coffee, lunch, or eating out"
+26/01/2024,Metro,-43.58,Groceries,Food and household shopping
+28/01/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/01/2024,Spotify,-4.99,Subscriptions,Music subscription
+28/01/2024,Google One,-2.99,Subscriptions,Cloud storage
+28/01/2024,Aroma Kava,-36.94,Dining,"Coffee, lunch, or eating out"
+29/01/2024,Uber,-14.28,Transport,Commute or local travel
+29/01/2024,Aroma Kava,-21.21,Dining,"Coffee, lunch, or eating out"
+30/01/2024,ATB,-51.58,Groceries,Food and household shopping
+30/01/2024,Silpo,-20.38,Groceries,Food and household shopping
+31/01/2024,Bolt,-8.44,Transport,Commute or local travel
+31/01/2024,Puzata Hata,-19.93,Dining,"Coffee, lunch, or eating out"
+31/01/2024,Gift Transfer,100.25,Income,One-off incoming transfer
+01/02/2024,Nova Systems Payroll,3195.72,Salary,Primary monthly salary
+01/02/2024,Bolt,-13.16,Transport,Commute or local travel
+02/02/2024,ATB,-80.11,Groceries,Food and household shopping
+02/02/2024,Uber,-7.36,Transport,Commute or local travel
+03/02/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+05/02/2024,Landlord Transfer,-858.04,Housing,Monthly rent payment
+06/02/2024,Landlord Transfer,-845.05,Housing,Monthly rent payment
+06/02/2024,Metro,-42.43,Groceries,Food and household shopping
+06/02/2024,WOG,-7.76,Transport,Commute or local travel
+08/02/2024,Uklon,-4.09,Transport,Commute or local travel
+08/02/2024,Puzata Hata,-6.46,Dining,"Coffee, lunch, or eating out"
+09/02/2024,Apteka Dobre,-35.24,Health,Routine health purchase
+09/02/2024,Silpo,-87.67,Groceries,Food and household shopping
+09/02/2024,Comfy,-46.47,Other,General shopping
+10/02/2024,Yasno Electricity,-52.52,Utilities,Utility or connectivity bill
+10/02/2024,Metro,-47.94,Groceries,Food and household shopping
+11/02/2024,Kyivstar,-18.97,Utilities,Utility or connectivity bill
+11/02/2024,Sushi Master,-16.48,Dining,"Coffee, lunch, or eating out"
+12/02/2024,Kyivstar,-51.04,Utilities,Utility or connectivity bill
+12/02/2024,Kyivstar,-94.99,Utilities,Utility or connectivity bill
+13/02/2024,ATB,-69.55,Groceries,Food and household shopping
+13/02/2024,Novus,-23.81,Groceries,Food and household shopping
+13/02/2024,Monocafe,-21.70,Dining,"Coffee, lunch, or eating out"
+15/02/2024,Upwork Client,624.83,Freelance,Mid-month freelance payout
+15/02/2024,WOG,-11.41,Transport,Commute or local travel
+15/02/2024,WOG,-11.86,Transport,Commute or local travel
+16/02/2024,ANC Pharmacy,-49.43,Health,Routine health purchase
+16/02/2024,Metro,-66.94,Groceries,Food and household shopping
+16/02/2024,Aroma Kava,-27.14,Dining,"Coffee, lunch, or eating out"
+17/02/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/02/2024,Spotify,-4.99,Subscriptions,Music subscription
+17/02/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/02/2024,Metro,-75.79,Groceries,Food and household shopping
+17/02/2024,Sushi Master,-16.40,Dining,"Coffee, lunch, or eating out"
+17/02/2024,Rozetka Games,-69.64,Leisure,Entertainment or hobby spending
+18/02/2024,Puzata Hata,-23.77,Dining,"Coffee, lunch, or eating out"
+19/02/2024,WOG,-7.34,Transport,Commute or local travel
+19/02/2024,Aroma Kava,-16.76,Dining,"Coffee, lunch, or eating out"
+20/02/2024,ATB,-59.26,Groceries,Food and household shopping
+20/02/2024,Metro,-14.51,Groceries,Food and household shopping
+20/02/2024,WOG,-11.24,Transport,Commute or local travel
+20/02/2024,Puzata Hata,-7.85,Dining,"Coffee, lunch, or eating out"
+20/02/2024,Aroma Kava,-12.02,Dining,"Coffee, lunch, or eating out"
+20/02/2024,Epicentr,-64.35,Other,General shopping
+20/02/2024,Apteka Dobre,-70.28,Health,Unexpected pharmacy or clinic expense
+21/02/2024,Gift Transfer,99.71,Income,One-off incoming transfer
+22/02/2024,Monocafe,-5.85,Dining,"Coffee, lunch, or eating out"
+23/02/2024,ANC Pharmacy,-38.83,Health,Routine health purchase
+23/02/2024,Metro,-60.97,Groceries,Food and household shopping
+23/02/2024,ATB,-28.61,Groceries,Food and household shopping
+23/02/2024,Lviv Croissants,-10.43,Dining,"Coffee, lunch, or eating out"
+26/02/2024,Metro,-52.69,Groceries,Food and household shopping
+26/02/2024,Kyiv Metro,-10.51,Transport,Commute or local travel
+26/02/2024,Lviv Croissants,-9.61,Dining,"Coffee, lunch, or eating out"
+26/02/2024,Puzata Hata,-19.53,Dining,"Coffee, lunch, or eating out"
+28/02/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/02/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/02/2024,Google One,-2.99,Subscriptions,Cloud storage
+29/02/2024,WOG,-13.98,Transport,Commute or local travel
+29/02/2024,Uber,-8.88,Transport,Commute or local travel
+29/02/2024,ANC Pharmacy,-142.22,Health,Unexpected pharmacy or clinic expense
+01/03/2024,Acme Corp Payroll,3216.57,Salary,Primary monthly salary
+02/03/2024,Silpo,-42.72,Groceries,Food and household shopping
+03/03/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/03/2024,Spotify,-4.99,Subscriptions,Music subscription
+03/03/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/03/2024,Google One,-2.99,Subscriptions,Cloud storage
+05/03/2024,Landlord Transfer,-837.85,Housing,Monthly rent payment
+05/03/2024,Metro,-76.25,Groceries,Food and household shopping
+05/03/2024,Sushi Master,-26.19,Dining,"Coffee, lunch, or eating out"
+05/03/2024,Apteka Dobre,-122.65,Health,Unexpected pharmacy or clinic expense
+06/03/2024,Landlord Transfer,-823.51,Housing,Monthly rent payment
+06/03/2024,Uber,-2.44,Transport,Commute or local travel
+07/03/2024,Bolt,-2.87,Transport,Commute or local travel
+09/03/2024,ANC Pharmacy,-48.36,Health,Routine health purchase
+10/03/2024,Yasno Electricity,-49.06,Utilities,Utility or connectivity bill
+11/03/2024,Lanet Internet,-15.62,Utilities,Utility or connectivity bill
+11/03/2024,Lanet Internet,-70.53,Utilities,Utility or connectivity bill
+12/03/2024,Yasno Electricity,-53.11,Utilities,Utility or connectivity bill
+12/03/2024,Silpo,-63.44,Groceries,Food and household shopping
+13/03/2024,Novus,-54.15,Groceries,Food and household shopping
+13/03/2024,Uklon,-9.74,Transport,Commute or local travel
+15/03/2024,Freelance Design Studio,491.40,Freelance,Mid-month freelance payout
+16/03/2024,Apteka Dobre,-41.45,Health,Routine health purchase
+16/03/2024,Silpo,-87.56,Groceries,Food and household shopping
+16/03/2024,Sushi Master,-17.47,Dining,"Coffee, lunch, or eating out"
+16/03/2024,Lviv Croissants,-10.66,Dining,"Coffee, lunch, or eating out"
+17/03/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/03/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/03/2024,Google One,-2.99,Subscriptions,Cloud storage
+17/03/2024,Sushi Master,-34.77,Dining,"Coffee, lunch, or eating out"
+18/03/2024,Bolt,-12.40,Transport,Commute or local travel
+19/03/2024,Metro,-19.69,Groceries,Food and household shopping
+19/03/2024,Uber,-10.23,Transport,Commute or local travel
+20/03/2024,Bolt,-4.31,Transport,Commute or local travel
+20/03/2024,Uber,-9.44,Transport,Commute or local travel
+20/03/2024,Puzata Hata,-17.49,Dining,"Coffee, lunch, or eating out"
+20/03/2024,Comfy,-40.92,Other,General shopping
+23/03/2024,Dobrobut Clinic,-47.84,Health,Routine health purchase
+24/03/2024,Sushi Master,-27.58,Dining,"Coffee, lunch, or eating out"
+24/03/2024,Gift Transfer,152.68,Income,One-off incoming transfer
+25/03/2024,Uklon,-12.08,Transport,Commute or local travel
+25/03/2024,Lviv Croissants,-3.63,Dining,"Coffee, lunch, or eating out"
+25/03/2024,Lviv Croissants,-11.20,Dining,"Coffee, lunch, or eating out"
+26/03/2024,Silpo,-28.76,Groceries,Food and household shopping
+26/03/2024,WOG,-2.22,Transport,Commute or local travel
+26/03/2024,Lviv Croissants,-19.76,Dining,"Coffee, lunch, or eating out"
+27/03/2024,Uklon,-1.34,Transport,Commute or local travel
+27/03/2024,Aroma Kava,-8.90,Dining,"Coffee, lunch, or eating out"
+27/03/2024,Epicentr,-79.20,Other,General shopping
+28/03/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/03/2024,Google One,-2.99,Subscriptions,Cloud storage
+28/03/2024,WOG,-14.35,Transport,Commute or local travel
+28/03/2024,Lviv Croissants,-16.86,Dining,"Coffee, lunch, or eating out"
+29/03/2024,Apteka Dobre,-158.05,Health,Unexpected pharmacy or clinic expense
+30/03/2024,Silpo,-26.46,Groceries,Food and household shopping
+30/03/2024,Lviv Croissants,-31.23,Dining,"Coffee, lunch, or eating out"
+01/04/2024,Acme Corp Payroll,2842.32,Salary,Primary monthly salary
+01/04/2024,Dobrobut Clinic,-146.40,Health,Unexpected pharmacy or clinic expense
+02/04/2024,Apteka Dobre,-53.67,Health,Routine health purchase
+03/04/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/04/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/04/2024,Novus,-27.72,Groceries,Food and household shopping
+03/04/2024,WOG,-4.91,Transport,Commute or local travel
+03/04/2024,EVA,-80.77,Other,General shopping
+05/04/2024,Landlord Transfer,-823.76,Housing,Monthly rent payment
+05/04/2024,Metro,-91.43,Groceries,Food and household shopping
+05/04/2024,Silpo,-10.28,Groceries,Food and household shopping
+05/04/2024,Bolt,-10.95,Transport,Commute or local travel
+05/04/2024,WOG,-8.47,Transport,Commute or local travel
+06/04/2024,Landlord Transfer,-839.21,Housing,Monthly rent payment
+06/04/2024,ANC Pharmacy,-69.58,Health,Unexpected pharmacy or clinic expense
+07/04/2024,Book Store,-17.22,Leisure,Entertainment or hobby spending
+09/04/2024,Novus,-89.54,Groceries,Food and household shopping
+09/04/2024,Novus,-8.98,Groceries,Food and household shopping
+09/04/2024,Puzata Hata,-3.15,Dining,"Coffee, lunch, or eating out"
+10/04/2024,Yasno Electricity,-43.22,Utilities,Utility or connectivity bill
+10/04/2024,Lanet Internet,-40.29,Utilities,Utility or connectivity bill
+10/04/2024,EVA,-17.16,Other,General shopping
+10/04/2024,ANC Pharmacy,-37.65,Health,Unexpected pharmacy or clinic expense
+11/04/2024,Lanet Internet,-46.38,Utilities,Utility or connectivity bill
+11/04/2024,WOG,-10.12,Transport,Commute or local travel
+11/04/2024,Uklon,-7.52,Transport,Commute or local travel
+11/04/2024,Monocafe,-17.98,Dining,"Coffee, lunch, or eating out"
+12/04/2024,Kyivstar,-12.64,Utilities,Utility or connectivity bill
+12/04/2024,Lanet Internet,-26.58,Utilities,Utility or connectivity bill
+12/04/2024,Novus,-56.52,Groceries,Food and household shopping
+12/04/2024,Uber,-1.48,Transport,Commute or local travel
+12/04/2024,Concert UA,-32.79,Leisure,Entertainment or hobby spending
+13/04/2024,Metro,-79.70,Groceries,Food and household shopping
+13/04/2024,EVA,-94.76,Other,General shopping
+15/04/2024,Uklon,-11.46,Transport,Commute or local travel
+15/04/2024,Bolt,-10.79,Transport,Commute or local travel
+15/04/2024,Lviv Croissants,-7.93,Dining,"Coffee, lunch, or eating out"
+15/04/2024,Monocafe,-6.82,Dining,"Coffee, lunch, or eating out"
+16/04/2024,Novus,-61.47,Groceries,Food and household shopping
+17/04/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/04/2024,Spotify,-4.99,Subscriptions,Music subscription
+17/04/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/04/2024,Google One,-2.99,Subscriptions,Cloud storage
+17/04/2024,Silpo,-82.04,Groceries,Food and household shopping
+17/04/2024,WOG,-2.13,Transport,Commute or local travel
+18/04/2024,Bolt,-7.37,Transport,Commute or local travel
+19/04/2024,Metro,-21.01,Groceries,Food and household shopping
+20/04/2024,ANC Pharmacy,-122.79,Health,Unexpected pharmacy or clinic expense
+21/04/2024,Lviv Croissants,-27.01,Dining,"Coffee, lunch, or eating out"
+23/04/2024,ANC Pharmacy,-52.71,Health,Routine health purchase
+23/04/2024,ATB,-43.29,Groceries,Food and household shopping
+23/04/2024,WOG,-10.95,Transport,Commute or local travel
+23/04/2024,Monocafe,-15.71,Dining,"Coffee, lunch, or eating out"
+24/04/2024,Uber,-12.38,Transport,Commute or local travel
+24/04/2024,WOG,-7.80,Transport,Commute or local travel
+25/04/2024,Bolt,-11.39,Transport,Commute or local travel
+25/04/2024,EVA,-47.70,Other,General shopping
+28/04/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/04/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/04/2024,Google One,-2.99,Subscriptions,Cloud storage
+29/04/2024,ATB,-33.38,Groceries,Food and household shopping
+29/04/2024,Monocafe,-12.28,Dining,"Coffee, lunch, or eating out"
+30/04/2024,Metro,-57.53,Groceries,Food and household shopping
+30/04/2024,Uklon,-12.01,Transport,Commute or local travel
+01/05/2024,Acme Corp Payroll,2829.99,Salary,Primary monthly salary
+01/05/2024,Novus,-73.03,Groceries,Food and household shopping
+01/05/2024,Puzata Hata,-23.74,Dining,"Coffee, lunch, or eating out"
+02/05/2024,Apteka Dobre,-25.98,Health,Routine health purchase
+02/05/2024,Uklon,-4.82,Transport,Commute or local travel
+02/05/2024,Bolt,-2.56,Transport,Commute or local travel
+02/05/2024,Monocafe,-14.43,Dining,"Coffee, lunch, or eating out"
+03/05/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/05/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/05/2024,Google One,-2.99,Subscriptions,Cloud storage
+03/05/2024,Silpo,-32.42,Groceries,Food and household shopping
+03/05/2024,WOG,-13.87,Transport,Commute or local travel
+04/05/2024,Gift Transfer,205.59,Income,One-off incoming transfer
+05/05/2024,Landlord Transfer,-828.27,Housing,Monthly rent payment
+06/05/2024,Landlord Transfer,-882.93,Housing,Monthly rent payment
+06/05/2024,ATB,-60.04,Groceries,Food and household shopping
+07/05/2024,ATB,-20.85,Groceries,Food and household shopping
+07/05/2024,Uklon,-1.47,Transport,Commute or local travel
+07/05/2024,WOG,-7.91,Transport,Commute or local travel
+07/05/2024,Epicentr,-75.40,Other,General shopping
+08/05/2024,Metro,-46.34,Groceries,Food and household shopping
+09/05/2024,Lviv Croissants,-23.56,Dining,"Coffee, lunch, or eating out"
+10/05/2024,Lanet Internet,-25.83,Utilities,Utility or connectivity bill
+10/05/2024,Lanet Internet,-41.18,Utilities,Utility or connectivity bill
+10/05/2024,Metro,-45.15,Groceries,Food and household shopping
+10/05/2024,Uber,-13.79,Transport,Commute or local travel
+11/05/2024,Lanet Internet,-14.89,Utilities,Utility or connectivity bill
+11/05/2024,Metro,-46.21,Groceries,Food and household shopping
+11/05/2024,Concert UA,-20.66,Leisure,Entertainment or hobby spending
+12/05/2024,Lanet Internet,-38.09,Utilities,Utility or connectivity bill
+12/05/2024,Lviv Croissants,-22.57,Dining,"Coffee, lunch, or eating out"
+12/05/2024,Aroma Kava,-9.77,Dining,"Coffee, lunch, or eating out"
+13/05/2024,ATB,-23.70,Groceries,Food and household shopping
+13/05/2024,Epicentr,-78.83,Other,General shopping
+14/05/2024,ATB,-30.13,Groceries,Food and household shopping
+15/05/2024,Freelance Design Studio,458.23,Freelance,Mid-month freelance payout
+15/05/2024,Kyiv Metro,-1.79,Transport,Commute or local travel
+16/05/2024,Dobrobut Clinic,-53.98,Health,Routine health purchase
+16/05/2024,WOG,-12.18,Transport,Commute or local travel
+16/05/2024,Bolt,-9.60,Transport,Commute or local travel
+17/05/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/05/2024,Spotify,-4.99,Subscriptions,Music subscription
+17/05/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/05/2024,Novus,-57.96,Groceries,Food and household shopping
+17/05/2024,Puzata Hata,-16.77,Dining,"Coffee, lunch, or eating out"
+18/05/2024,Novus,-66.08,Groceries,Food and household shopping
+18/05/2024,Silpo,-36.65,Groceries,Food and household shopping
+18/05/2024,Book Store,-12.46,Leisure,Entertainment or hobby spending
+19/05/2024,Puzata Hata,-15.67,Dining,"Coffee, lunch, or eating out"
+20/05/2024,Uklon,-5.15,Transport,Commute or local travel
+21/05/2024,Novus,-53.92,Groceries,Food and household shopping
+21/05/2024,Kyiv Metro,-1.59,Transport,Commute or local travel
+21/05/2024,Kyiv Metro,-12.65,Transport,Commute or local travel
+21/05/2024,Aroma Kava,-6.99,Dining,"Coffee, lunch, or eating out"
+23/05/2024,ANC Pharmacy,-21.33,Health,Routine health purchase
+23/05/2024,Kyiv Metro,-1.59,Transport,Commute or local travel
+23/05/2024,Gift Transfer,62.57,Income,One-off incoming transfer
+24/05/2024,Metro,-46.16,Groceries,Food and household shopping
+24/05/2024,Metro,-20.44,Groceries,Food and household shopping
+24/05/2024,Uklon,-5.83,Transport,Commute or local travel
+24/05/2024,Aroma Kava,-22.11,Dining,"Coffee, lunch, or eating out"
+25/05/2024,Novus,-60.95,Groceries,Food and household shopping
+25/05/2024,Book Store,-47.69,Leisure,Entertainment or hobby spending
+25/05/2024,Epicentr,-15.81,Other,General shopping
+27/05/2024,WOG,-8.97,Transport,Commute or local travel
+28/05/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/05/2024,Google One,-2.99,Subscriptions,Cloud storage
+30/05/2024,Bolt,-2.91,Transport,Commute or local travel
+30/05/2024,Monocafe,-5.75,Dining,"Coffee, lunch, or eating out"
+31/05/2024,Silpo,-54.31,Groceries,Food and household shopping
+01/06/2024,Nova Systems Payroll,3215.94,Salary,Primary monthly salary
+01/06/2024,Novus,-84.81,Groceries,Food and household shopping
+01/06/2024,Book Store,-27.74,Leisure,Entertainment or hobby spending
+03/06/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/06/2024,Google One,-2.99,Subscriptions,Cloud storage
+03/06/2024,Puzata Hata,-22.33,Dining,"Coffee, lunch, or eating out"
+04/06/2024,ATB,-54.89,Groceries,Food and household shopping
+04/06/2024,Novus,-36.15,Groceries,Food and household shopping
+05/06/2024,Landlord Transfer,-873.78,Housing,Monthly rent payment
+05/06/2024,Uber,-10.66,Transport,Commute or local travel
+06/06/2024,Landlord Transfer,-871.40,Housing,Monthly rent payment
+08/06/2024,ATB,-68.23,Groceries,Food and household shopping
+08/06/2024,Puzata Hata,-35.97,Dining,"Coffee, lunch, or eating out"
+08/06/2024,ANC Pharmacy,-154.61,Health,Unexpected pharmacy or clinic expense
+10/06/2024,Kyivstar,-89.06,Utilities,Utility or connectivity bill
+10/06/2024,Water Utility,-35.62,Utilities,Utility or connectivity bill
+11/06/2024,Lanet Internet,-34.65,Utilities,Utility or connectivity bill
+12/06/2024,Yasno Electricity,-13.17,Utilities,Utility or connectivity bill
+12/06/2024,Kyiv Metro,-9.21,Transport,Commute or local travel
+12/06/2024,WOG,-12.15,Transport,Commute or local travel
+12/06/2024,Puzata Hata,-5.38,Dining,"Coffee, lunch, or eating out"
+12/06/2024,ANC Pharmacy,-84.45,Health,Unexpected pharmacy or clinic expense
+14/06/2024,Silpo,-71.34,Groceries,Food and household shopping
+14/06/2024,WOG,-3.07,Transport,Commute or local travel
+15/06/2024,Upwork Client,314.97,Freelance,Mid-month freelance payout
+15/06/2024,Novus,-94.14,Groceries,Food and household shopping
+15/06/2024,Lviv Croissants,-21.07,Dining,"Coffee, lunch, or eating out"
+16/06/2024,Lviv Croissants,-9.59,Dining,"Coffee, lunch, or eating out"
+17/06/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/06/2024,Google One,-2.99,Subscriptions,Cloud storage
+18/06/2024,Metro,-61.42,Groceries,Food and household shopping
+18/06/2024,Uklon,-1.20,Transport,Commute or local travel
+18/06/2024,Apteka Dobre,-78.40,Health,Unexpected pharmacy or clinic expense
+20/06/2024,Kyiv Metro,-7.00,Transport,Commute or local travel
+20/06/2024,Lviv Croissants,-19.54,Dining,"Coffee, lunch, or eating out"
+21/06/2024,Silpo,-93.36,Groceries,Food and household shopping
+21/06/2024,Novus,-33.71,Groceries,Food and household shopping
+21/06/2024,Kyiv Metro,-6.67,Transport,Commute or local travel
+21/06/2024,Rozetka Games,-35.31,Leisure,Entertainment or hobby spending
+23/06/2024,Metro,-63.73,Groceries,Food and household shopping
+23/06/2024,Comfy,-84.57,Other,General shopping
+25/06/2024,Novus,-62.36,Groceries,Food and household shopping
+25/06/2024,WOG,-14.31,Transport,Commute or local travel
+25/06/2024,Lviv Croissants,-4.52,Dining,"Coffee, lunch, or eating out"
+27/06/2024,Bolt,-4.99,Transport,Commute or local travel
+28/06/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/06/2024,Spotify,-4.99,Subscriptions,Music subscription
+28/06/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/06/2024,Google One,-2.99,Subscriptions,Cloud storage
+01/07/2024,Acme Corp Payroll,2973.74,Salary,Primary monthly salary
+01/07/2024,Bolt,-1.11,Transport,Commute or local travel
+02/07/2024,Novus,-60.51,Groceries,Food and household shopping
+02/07/2024,Uklon,-5.79,Transport,Commute or local travel
+02/07/2024,Sushi Master,-14.65,Dining,"Coffee, lunch, or eating out"
+03/07/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/07/2024,Google One,-2.99,Subscriptions,Cloud storage
+03/07/2024,Lviv Croissants,-8.75,Dining,"Coffee, lunch, or eating out"
+03/07/2024,Sushi Master,-23.83,Dining,"Coffee, lunch, or eating out"
+05/07/2024,Landlord Transfer,-805.77,Housing,Monthly rent payment
+06/07/2024,Landlord Transfer,-853.35,Housing,Monthly rent payment
+07/07/2024,ATB,-28.59,Groceries,Food and household shopping
+07/07/2024,Sushi Master,-13.00,Dining,"Coffee, lunch, or eating out"
+07/07/2024,Lviv Croissants,-17.94,Dining,"Coffee, lunch, or eating out"
+07/07/2024,Gift Transfer,151.76,Income,One-off incoming transfer
+08/07/2024,Novus,-73.61,Groceries,Food and household shopping
+08/07/2024,Bolt,-10.07,Transport,Commute or local travel
+08/07/2024,Puzata Hata,-6.72,Dining,"Coffee, lunch, or eating out"
+08/07/2024,Aroma Kava,-18.49,Dining,"Coffee, lunch, or eating out"
+09/07/2024,Dobrobut Clinic,-38.91,Health,Routine health purchase
+09/07/2024,Silpo,-83.29,Groceries,Food and household shopping
+09/07/2024,Uber,-8.42,Transport,Commute or local travel
+10/07/2024,Kyivstar,-86.27,Utilities,Utility or connectivity bill
+10/07/2024,Kyivstar,-31.07,Utilities,Utility or connectivity bill
+11/07/2024,Kyivstar,-68.81,Utilities,Utility or connectivity bill
+11/07/2024,Water Utility,-86.64,Utilities,Utility or connectivity bill
+11/07/2024,Novus,-89.52,Groceries,Food and household shopping
+11/07/2024,Kyiv Metro,-2.86,Transport,Commute or local travel
+11/07/2024,Uklon,-13.53,Transport,Commute or local travel
+11/07/2024,Sushi Master,-23.87,Dining,"Coffee, lunch, or eating out"
+11/07/2024,Lviv Croissants,-19.93,Dining,"Coffee, lunch, or eating out"
+12/07/2024,Water Utility,-16.46,Utilities,Utility or connectivity bill
+12/07/2024,Metro,-44.23,Groceries,Food and household shopping
+12/07/2024,Sushi Master,-22.59,Dining,"Coffee, lunch, or eating out"
+15/07/2024,Consulting Transfer,526.02,Freelance,Mid-month freelance payout
+15/07/2024,Kyiv Metro,-13.72,Transport,Commute or local travel
+15/07/2024,Uklon,-5.79,Transport,Commute or local travel
+15/07/2024,Lviv Croissants,-13.77,Dining,"Coffee, lunch, or eating out"
+15/07/2024,Sushi Master,-16.87,Dining,"Coffee, lunch, or eating out"
+15/07/2024,Rozetka,-20.78,Other,General shopping
+16/07/2024,Apteka Dobre,-33.31,Health,Routine health purchase
+16/07/2024,ATB,-94.44,Groceries,Food and household shopping
+16/07/2024,Bolt,-6.08,Transport,Commute or local travel
+16/07/2024,Uklon,-4.56,Transport,Commute or local travel
+16/07/2024,Comfy,-54.60,Other,General shopping
+17/07/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/07/2024,Google One,-2.99,Subscriptions,Cloud storage
+17/07/2024,Metro,-18.52,Groceries,Food and household shopping
+17/07/2024,Uklon,-11.84,Transport,Commute or local travel
+19/07/2024,Novus,-78.21,Groceries,Food and household shopping
+19/07/2024,Uber,-6.24,Transport,Commute or local travel
+19/07/2024,Steam,-84.79,Leisure,Entertainment or hobby spending
+22/07/2024,Kyiv Metro,-9.86,Transport,Commute or local travel
+22/07/2024,Comfy,-109.09,Other,General shopping
+23/07/2024,Silpo,-92.57,Groceries,Food and household shopping
+23/07/2024,ATB,-11.72,Groceries,Food and household shopping
+23/07/2024,Uber,-9.70,Transport,Commute or local travel
+25/07/2024,Uklon,-3.91,Transport,Commute or local travel
+25/07/2024,Lviv Croissants,-17.71,Dining,"Coffee, lunch, or eating out"
+28/07/2024,Spotify,-4.99,Subscriptions,Music subscription
+28/07/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/07/2024,Google One,-2.99,Subscriptions,Cloud storage
+29/07/2024,Bolt,-2.39,Transport,Commute or local travel
+30/07/2024,ATB,-79.43,Groceries,Food and household shopping
+30/07/2024,WOG,-6.28,Transport,Commute or local travel
+30/07/2024,ANC Pharmacy,-58.29,Health,Unexpected pharmacy or clinic expense
+01/08/2024,Acme Corp Payroll,2903.53,Salary,Primary monthly salary
+02/08/2024,Dobrobut Clinic,-49.28,Health,Routine health purchase
+02/08/2024,Silpo,-79.65,Groceries,Food and household shopping
+02/08/2024,Uber,-4.14,Transport,Commute or local travel
+02/08/2024,Sushi Master,-15.77,Dining,"Coffee, lunch, or eating out"
+03/08/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/08/2024,Google One,-2.99,Subscriptions,Cloud storage
+03/08/2024,Silpo,-82.83,Groceries,Food and household shopping
+03/08/2024,Silpo,-37.43,Groceries,Food and household shopping
+03/08/2024,Lviv Croissants,-18.29,Dining,"Coffee, lunch, or eating out"
+03/08/2024,Sushi Master,-22.17,Dining,"Coffee, lunch, or eating out"
+04/08/2024,Aroma Kava,-13.19,Dining,"Coffee, lunch, or eating out"
+04/08/2024,Sushi Master,-11.38,Dining,"Coffee, lunch, or eating out"
+05/08/2024,Landlord Transfer,-817.50,Housing,Monthly rent payment
+05/08/2024,Kyiv Metro,-11.24,Transport,Commute or local travel
+06/08/2024,Landlord Transfer,-821.68,Housing,Monthly rent payment
+09/08/2024,Dobrobut Clinic,-30.97,Health,Routine health purchase
+09/08/2024,ATB,-65.44,Groceries,Food and household shopping
+10/08/2024,Water Utility,-91.05,Utilities,Utility or connectivity bill
+10/08/2024,Kyivstar,-23.25,Utilities,Utility or connectivity bill
+11/08/2024,Yasno Electricity,-70.22,Utilities,Utility or connectivity bill
+11/08/2024,Yasno Electricity,-32.72,Utilities,Utility or connectivity bill
+12/08/2024,Lanet Internet,-23.80,Utilities,Utility or connectivity bill
+12/08/2024,Uber,-11.71,Transport,Commute or local travel
+12/08/2024,Uklon,-6.38,Transport,Commute or local travel
+16/08/2024,ATB,-39.84,Groceries,Food and household shopping
+16/08/2024,Uber,-5.57,Transport,Commute or local travel
+16/08/2024,Monocafe,-23.92,Dining,"Coffee, lunch, or eating out"
+16/08/2024,Concert UA,-74.18,Leisure,Entertainment or hobby spending
+17/08/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+18/08/2024,Steam,-56.55,Leisure,Entertainment or hobby spending
+19/08/2024,Uklon,-1.01,Transport,Commute or local travel
+20/08/2024,Novus,-25.89,Groceries,Food and household shopping
+20/08/2024,Bolt,-6.11,Transport,Commute or local travel
+21/08/2024,WOG,-13.41,Transport,Commute or local travel
+22/08/2024,Monocafe,-9.92,Dining,"Coffee, lunch, or eating out"
+22/08/2024,Lviv Croissants,-9.20,Dining,"Coffee, lunch, or eating out"
+23/08/2024,ATB,-57.87,Groceries,Food and household shopping
+23/08/2024,Puzata Hata,-25.45,Dining,"Coffee, lunch, or eating out"
+23/08/2024,Monocafe,-15.37,Dining,"Coffee, lunch, or eating out"
+23/08/2024,Multiplex,-57.49,Leisure,Entertainment or hobby spending
+24/08/2024,Novus,-61.77,Groceries,Food and household shopping
+24/08/2024,Monocafe,-21.07,Dining,"Coffee, lunch, or eating out"
+24/08/2024,Monocafe,-6.53,Dining,"Coffee, lunch, or eating out"
+24/08/2024,Multiplex,-25.40,Leisure,Entertainment or hobby spending
+26/08/2024,Bolt,-1.97,Transport,Commute or local travel
+26/08/2024,Bolt,-14.15,Transport,Commute or local travel
+27/08/2024,ATB,-74.21,Groceries,Food and household shopping
+27/08/2024,Kyiv Metro,-6.81,Transport,Commute or local travel
+27/08/2024,Uber,-9.23,Transport,Commute or local travel
+27/08/2024,Monocafe,-21.52,Dining,"Coffee, lunch, or eating out"
+27/08/2024,Rozetka,-25.45,Other,General shopping
+28/08/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/08/2024,Google One,-2.99,Subscriptions,Cloud storage
+29/08/2024,ANC Pharmacy,-150.10,Health,Unexpected pharmacy or clinic expense
+30/08/2024,Metro,-66.32,Groceries,Food and household shopping
+30/08/2024,WOG,-7.69,Transport,Commute or local travel
+30/08/2024,Lviv Croissants,-22.33,Dining,"Coffee, lunch, or eating out"
+30/08/2024,Monocafe,-19.85,Dining,"Coffee, lunch, or eating out"
+30/08/2024,Multiplex,-47.67,Leisure,Entertainment or hobby spending
+30/08/2024,SkyUp,-45.35,Transport,Intercity or travel-related transport
+01/09/2024,Acme Corp Payroll,3105.92,Salary,Primary monthly salary
+01/09/2024,Lviv Croissants,-17.93,Dining,"Coffee, lunch, or eating out"
+01/09/2024,Monocafe,-27.55,Dining,"Coffee, lunch, or eating out"
+01/09/2024,Multiplex,-70.13,Leisure,Entertainment or hobby spending
+02/09/2024,Uklon,-8.57,Transport,Commute or local travel
+02/09/2024,Bolt,-10.96,Transport,Commute or local travel
+03/09/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/09/2024,Google One,-2.99,Subscriptions,Cloud storage
+03/09/2024,Silpo,-44.67,Groceries,Food and household shopping
+03/09/2024,Silpo,-40.33,Groceries,Food and household shopping
+03/09/2024,Puzata Hata,-10.69,Dining,"Coffee, lunch, or eating out"
+05/09/2024,Landlord Transfer,-908.98,Housing,Monthly rent payment
+06/09/2024,Landlord Transfer,-832.15,Housing,Monthly rent payment
+07/09/2024,Silpo,-23.76,Groceries,Food and household shopping
+07/09/2024,Aroma Kava,-13.58,Dining,"Coffee, lunch, or eating out"
+08/09/2024,Multiplex,-67.53,Leisure,Entertainment or hobby spending
+09/09/2024,Apteka Dobre,-53.69,Health,Routine health purchase
+09/09/2024,Lviv Croissants,-10.61,Dining,"Coffee, lunch, or eating out"
+09/09/2024,Epicentr,-93.92,Other,General shopping
+10/09/2024,Kyivstar,-68.21,Utilities,Utility or connectivity bill
+10/09/2024,Water Utility,-80.07,Utilities,Utility or connectivity bill
+10/09/2024,ATB,-83.80,Groceries,Food and household shopping
+10/09/2024,Uber,-11.70,Transport,Commute or local travel
+10/09/2024,Bolt,-1.06,Transport,Commute or local travel
+10/09/2024,Monocafe,-12.31,Dining,"Coffee, lunch, or eating out"
+11/09/2024,Lanet Internet,-79.17,Utilities,Utility or connectivity bill
+11/09/2024,Kyivstar,-87.12,Utilities,Utility or connectivity bill
+12/09/2024,Yasno Electricity,-88.70,Utilities,Utility or connectivity bill
+12/09/2024,Uklon,-6.70,Transport,Commute or local travel
+12/09/2024,Puzata Hata,-10.00,Dining,"Coffee, lunch, or eating out"
+12/09/2024,Lviv Croissants,-3.87,Dining,"Coffee, lunch, or eating out"
+13/09/2024,Metro,-47.49,Groceries,Food and household shopping
+13/09/2024,ATB,-14.78,Groceries,Food and household shopping
+13/09/2024,Kyiv Metro,-11.71,Transport,Commute or local travel
+14/09/2024,ATB,-42.55,Groceries,Food and household shopping
+14/09/2024,Novus,-9.00,Groceries,Food and household shopping
+14/09/2024,Lviv Croissants,-22.94,Dining,"Coffee, lunch, or eating out"
+15/09/2024,Apteka Dobre,-179.44,Health,Unexpected pharmacy or clinic expense
+16/09/2024,Aroma Kava,-10.95,Dining,"Coffee, lunch, or eating out"
+16/09/2024,Monocafe,-25.85,Dining,"Coffee, lunch, or eating out"
+17/09/2024,Silpo,-20.92,Groceries,Food and household shopping
+17/09/2024,ATB,-15.91,Groceries,Food and household shopping
+17/09/2024,WOG,-5.41,Transport,Commute or local travel
+17/09/2024,Aroma Kava,-20.92,Dining,"Coffee, lunch, or eating out"
+17/09/2024,Puzata Hata,-4.49,Dining,"Coffee, lunch, or eating out"
+20/09/2024,Metro,-30.13,Groceries,Food and household shopping
+20/09/2024,Metro,-34.92,Groceries,Food and household shopping
+20/09/2024,WOG,-14.07,Transport,Commute or local travel
+20/09/2024,Bolt,-11.60,Transport,Commute or local travel
+21/09/2024,Silpo,-62.11,Groceries,Food and household shopping
+21/09/2024,Lviv Croissants,-31.88,Dining,"Coffee, lunch, or eating out"
+21/09/2024,Concert UA,-51.98,Leisure,Entertainment or hobby spending
+22/09/2024,Aroma Kava,-26.45,Dining,"Coffee, lunch, or eating out"
+23/09/2024,ANC Pharmacy,-18.05,Health,Routine health purchase
+23/09/2024,Uklon,-12.89,Transport,Commute or local travel
+23/09/2024,EVA,-58.99,Other,General shopping
+24/09/2024,Silpo,-91.28,Groceries,Food and household shopping
+24/09/2024,Uber,-3.09,Transport,Commute or local travel
+25/09/2024,ATB,-90.57,Groceries,Food and household shopping
+25/09/2024,Uklon,-1.63,Transport,Commute or local travel
+25/09/2024,Lviv Croissants,-20.43,Dining,"Coffee, lunch, or eating out"
+25/09/2024,Aroma Kava,-9.63,Dining,"Coffee, lunch, or eating out"
+26/09/2024,Silpo,-18.29,Groceries,Food and household shopping
+26/09/2024,Bolt,-9.06,Transport,Commute or local travel
+26/09/2024,Monocafe,-18.95,Dining,"Coffee, lunch, or eating out"
+26/09/2024,Monocafe,-14.84,Dining,"Coffee, lunch, or eating out"
+27/09/2024,Metro,-32.24,Groceries,Food and household shopping
+27/09/2024,Kyiv Metro,-4.48,Transport,Commute or local travel
+27/09/2024,Puzata Hata,-17.11,Dining,"Coffee, lunch, or eating out"
+28/09/2024,Spotify,-4.99,Subscriptions,Music subscription
+28/09/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+30/09/2024,Silpo,-87.51,Groceries,Food and household shopping
+30/09/2024,WOG,-11.79,Transport,Commute or local travel
+30/09/2024,Puzata Hata,-14.23,Dining,"Coffee, lunch, or eating out"
+01/10/2024,Acme Corp Payroll,3102.31,Salary,Primary monthly salary
+02/10/2024,Kyiv Metro,-4.66,Transport,Commute or local travel
+02/10/2024,Comfy,-80.64,Other,General shopping
+03/10/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/10/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/10/2024,Google One,-2.99,Subscriptions,Cloud storage
+05/10/2024,Landlord Transfer,-871.67,Housing,Monthly rent payment
+05/10/2024,Metro,-31.26,Groceries,Food and household shopping
+05/10/2024,Monocafe,-28.20,Dining,"Coffee, lunch, or eating out"
+05/10/2024,ANC Pharmacy,-98.66,Health,Unexpected pharmacy or clinic expense
+06/10/2024,Landlord Transfer,-782.83,Housing,Monthly rent payment
+07/10/2024,Kyiv Metro,-2.73,Transport,Commute or local travel
+08/10/2024,Metro,-49.35,Groceries,Food and household shopping
+09/10/2024,Dobrobut Clinic,-23.02,Health,Routine health purchase
+09/10/2024,Apteka Dobre,-54.88,Health,Unexpected pharmacy or clinic expense
+10/10/2024,Lanet Internet,-16.20,Utilities,Utility or connectivity bill
+10/10/2024,Water Utility,-70.48,Utilities,Utility or connectivity bill
+10/10/2024,Uber,-2.58,Transport,Commute or local travel
+10/10/2024,Sushi Master,-14.15,Dining,"Coffee, lunch, or eating out"
+11/10/2024,Kyivstar,-35.66,Utilities,Utility or connectivity bill
+11/10/2024,ATB,-62.06,Groceries,Food and household shopping
+11/10/2024,ATB,-37.14,Groceries,Food and household shopping
+11/10/2024,Uber,-6.47,Transport,Commute or local travel
+12/10/2024,Yasno Electricity,-32.95,Utilities,Utility or connectivity bill
+14/10/2024,Kyiv Metro,-12.11,Transport,Commute or local travel
+14/10/2024,Epicentr,-109.94,Other,General shopping
+15/10/2024,Freelance Design Studio,427.15,Freelance,Mid-month freelance payout
+16/10/2024,Dobrobut Clinic,-44.31,Health,Routine health purchase
+16/10/2024,Silpo,-76.94,Groceries,Food and household shopping
+17/10/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/10/2024,Google One,-2.99,Subscriptions,Cloud storage
+17/10/2024,ATB,-72.52,Groceries,Food and household shopping
+17/10/2024,Kyiv Metro,-10.23,Transport,Commute or local travel
+19/10/2024,ATB,-80.24,Groceries,Food and household shopping
+19/10/2024,Novus,-40.20,Groceries,Food and household shopping
+19/10/2024,Rozetka Games,-25.97,Leisure,Entertainment or hobby spending
+20/10/2024,Silpo,-22.13,Groceries,Food and household shopping
+20/10/2024,Sushi Master,-9.83,Dining,"Coffee, lunch, or eating out"
+20/10/2024,Sushi Master,-22.95,Dining,"Coffee, lunch, or eating out"
+20/10/2024,Steam,-73.92,Leisure,Entertainment or hobby spending
+22/10/2024,ATB,-43.61,Groceries,Food and household shopping
+22/10/2024,Silpo,-18.66,Groceries,Food and household shopping
+22/10/2024,Bolt,-11.25,Transport,Commute or local travel
+23/10/2024,ANC Pharmacy,-33.89,Health,Routine health purchase
+24/10/2024,Bolt,-12.23,Transport,Commute or local travel
+24/10/2024,Puzata Hata,-21.34,Dining,"Coffee, lunch, or eating out"
+24/10/2024,Aroma Kava,-20.34,Dining,"Coffee, lunch, or eating out"
+25/10/2024,Metro,-91.03,Groceries,Food and household shopping
+25/10/2024,Novus,-32.75,Groceries,Food and household shopping
+25/10/2024,Kyiv Metro,-2.72,Transport,Commute or local travel
+25/10/2024,Sushi Master,-26.70,Dining,"Coffee, lunch, or eating out"
+25/10/2024,Puzata Hata,-3.48,Dining,"Coffee, lunch, or eating out"
+26/10/2024,Novus,-20.88,Groceries,Food and household shopping
+27/10/2024,Silpo,-52.21,Groceries,Food and household shopping
+27/10/2024,Monocafe,-10.90,Dining,"Coffee, lunch, or eating out"
+28/10/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/10/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/10/2024,ATB,-26.18,Groceries,Food and household shopping
+28/10/2024,Bolt,-12.21,Transport,Commute or local travel
+28/10/2024,Lviv Croissants,-7.01,Dining,"Coffee, lunch, or eating out"
+29/10/2024,Metro,-87.83,Groceries,Food and household shopping
+29/10/2024,Uber,-7.86,Transport,Commute or local travel
+29/10/2024,Bolt,-13.20,Transport,Commute or local travel
+29/10/2024,Apteka Dobre,-151.04,Health,Unexpected pharmacy or clinic expense
+30/10/2024,Uber,-12.48,Transport,Commute or local travel
+30/10/2024,Bolt,-1.03,Transport,Commute or local travel
+01/11/2024,Nova Systems Payroll,2863.21,Salary,Primary monthly salary
+03/11/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/11/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+05/11/2024,Landlord Transfer,-786.44,Housing,Monthly rent payment
+05/11/2024,ATB,-72.25,Groceries,Food and household shopping
+06/11/2024,Landlord Transfer,-872.64,Housing,Monthly rent payment
+06/11/2024,WOG,-12.31,Transport,Commute or local travel
+06/11/2024,BlaBlaCar,-245.23,Transport,Intercity or travel-related transport
+07/11/2024,Bolt,-1.58,Transport,Commute or local travel
+08/11/2024,Novus,-56.38,Groceries,Food and household shopping
+08/11/2024,Metro,-12.04,Groceries,Food and household shopping
+08/11/2024,Lviv Croissants,-3.90,Dining,"Coffee, lunch, or eating out"
+08/11/2024,Book Store,-15.91,Leisure,Entertainment or hobby spending
+09/11/2024,ATB,-81.55,Groceries,Food and household shopping
+10/11/2024,Kyivstar,-75.02,Utilities,Utility or connectivity bill
+11/11/2024,Yasno Electricity,-80.21,Utilities,Utility or connectivity bill
+11/11/2024,Lanet Internet,-20.88,Utilities,Utility or connectivity bill
+11/11/2024,Aroma Kava,-22.54,Dining,"Coffee, lunch, or eating out"
+11/11/2024,Rozetka,-52.62,Other,General shopping
+12/11/2024,Yasno Electricity,-92.00,Utilities,Utility or connectivity bill
+12/11/2024,Metro,-60.60,Groceries,Food and household shopping
+13/11/2024,Novus,-47.83,Groceries,Food and household shopping
+13/11/2024,Bolt,-14.22,Transport,Commute or local travel
+13/11/2024,Sushi Master,-27.26,Dining,"Coffee, lunch, or eating out"
+14/11/2024,WOG,-10.92,Transport,Commute or local travel
+15/11/2024,Consulting Transfer,641.97,Freelance,Mid-month freelance payout
+17/11/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+18/11/2024,Metro,-26.20,Groceries,Food and household shopping
+18/11/2024,Bolt,-3.62,Transport,Commute or local travel
+19/11/2024,Metro,-45.62,Groceries,Food and household shopping
+19/11/2024,Bolt,-10.96,Transport,Commute or local travel
+20/11/2024,Aroma Kava,-27.40,Dining,"Coffee, lunch, or eating out"
+22/11/2024,Novus,-72.63,Groceries,Food and household shopping
+23/11/2024,Metro,-57.57,Groceries,Food and household shopping
+23/11/2024,Novus,-9.38,Groceries,Food and household shopping
+23/11/2024,Aroma Kava,-24.69,Dining,"Coffee, lunch, or eating out"
+23/11/2024,Sushi Master,-6.18,Dining,"Coffee, lunch, or eating out"
+25/11/2024,Bolt,-5.22,Transport,Commute or local travel
+26/11/2024,Novus,-86.02,Groceries,Food and household shopping
+26/11/2024,WOG,-13.82,Transport,Commute or local travel
+26/11/2024,Gift Transfer,180.48,Income,One-off incoming transfer
+27/11/2024,Uklon,-13.94,Transport,Commute or local travel
+27/11/2024,Aroma Kava,-5.83,Dining,"Coffee, lunch, or eating out"
+28/11/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/11/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/11/2024,Google One,-2.99,Subscriptions,Cloud storage
+30/11/2024,ATB,-23.04,Groceries,Food and household shopping
+30/11/2024,Metro,-37.41,Groceries,Food and household shopping
+30/11/2024,Concert UA,-71.98,Leisure,Entertainment or hobby spending
+01/12/2024,Acme Corp Payroll,3184.70,Salary,Primary monthly salary
+01/12/2024,Silpo,-79.15,Groceries,Food and household shopping
+01/12/2024,Sushi Master,-14.28,Dining,"Coffee, lunch, or eating out"
+01/12/2024,Sushi Master,-20.44,Dining,"Coffee, lunch, or eating out"
+01/12/2024,Rozetka,-77.98,Other,General shopping
+02/12/2024,Apteka Dobre,-43.93,Health,Routine health purchase
+02/12/2024,Uklon,-9.15,Transport,Commute or local travel
+03/12/2024,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/12/2024,Spotify,-4.99,Subscriptions,Music subscription
+03/12/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/12/2024,Novus,-29.09,Groceries,Food and household shopping
+03/12/2024,Monocafe,-6.53,Dining,"Coffee, lunch, or eating out"
+03/12/2024,Rozetka,-70.47,Other,General shopping
+04/12/2024,Bolt,-3.09,Transport,Commute or local travel
+05/12/2024,Landlord Transfer,-787.61,Housing,Monthly rent payment
+06/12/2024,Landlord Transfer,-870.25,Housing,Monthly rent payment
+06/12/2024,ATB,-37.30,Groceries,Food and household shopping
+08/12/2024,Gift Transfer,91.70,Income,One-off incoming transfer
+09/12/2024,ANC Pharmacy,-45.37,Health,Routine health purchase
+09/12/2024,Kyiv Metro,-7.43,Transport,Commute or local travel
+09/12/2024,Puzata Hata,-16.79,Dining,"Coffee, lunch, or eating out"
+10/12/2024,Yasno Electricity,-33.85,Utilities,Utility or connectivity bill
+11/12/2024,Kyivstar,-79.45,Utilities,Utility or connectivity bill
+11/12/2024,Lanet Internet,-75.84,Utilities,Utility or connectivity bill
+11/12/2024,Metro,-38.07,Groceries,Food and household shopping
+11/12/2024,WOG,-6.24,Transport,Commute or local travel
+11/12/2024,Uklon,-10.87,Transport,Commute or local travel
+11/12/2024,Aroma Kava,-5.26,Dining,"Coffee, lunch, or eating out"
+12/12/2024,Yasno Electricity,-74.85,Utilities,Utility or connectivity bill
+12/12/2024,ATB,-61.61,Groceries,Food and household shopping
+13/12/2024,Novus,-33.92,Groceries,Food and household shopping
+13/12/2024,Metro,-21.20,Groceries,Food and household shopping
+13/12/2024,Lviv Croissants,-5.58,Dining,"Coffee, lunch, or eating out"
+14/12/2024,Silpo,-63.25,Groceries,Food and household shopping
+14/12/2024,Lviv Croissants,-35.03,Dining,"Coffee, lunch, or eating out"
+15/12/2024,Freelance Design Studio,599.27,Freelance,Mid-month freelance payout
+15/12/2024,ATB,-67.55,Groceries,Food and household shopping
+15/12/2024,Monocafe,-25.26,Dining,"Coffee, lunch, or eating out"
+15/12/2024,Sushi Master,-27.16,Dining,"Coffee, lunch, or eating out"
+16/12/2024,Apteka Dobre,-48.83,Health,Routine health purchase
+16/12/2024,ATB,-63.61,Groceries,Food and household shopping
+16/12/2024,Uber,-8.68,Transport,Commute or local travel
+16/12/2024,Bolt,-3.16,Transport,Commute or local travel
+17/12/2024,Google One,-2.99,Subscriptions,Cloud storage
+17/12/2024,ATB,-55.09,Groceries,Food and household shopping
+18/12/2024,Bolt,-8.93,Transport,Commute or local travel
+18/12/2024,Lviv Croissants,-3.41,Dining,"Coffee, lunch, or eating out"
+18/12/2024,Lviv Croissants,-24.49,Dining,"Coffee, lunch, or eating out"
+20/12/2024,ATB,-25.18,Groceries,Food and household shopping
+20/12/2024,Concert UA,-80.27,Leisure,Entertainment or hobby spending
+20/12/2024,Apteka Dobre,-107.12,Health,Unexpected pharmacy or clinic expense
+21/12/2024,Silpo,-44.99,Groceries,Food and household shopping
+21/12/2024,Monocafe,-30.51,Dining,"Coffee, lunch, or eating out"
+21/12/2024,Concert UA,-75.63,Leisure,Entertainment or hobby spending
+21/12/2024,Ukrzaliznytsia,-202.32,Transport,Intercity or travel-related transport
+23/12/2024,Kyiv Metro,-11.17,Transport,Commute or local travel
+25/12/2024,Silpo,-84.51,Groceries,Food and household shopping
+26/12/2024,Apteka Dobre,-39.12,Health,Unexpected pharmacy or clinic expense
+27/12/2024,Novus,-38.26,Groceries,Food and household shopping
+27/12/2024,Silpo,-10.72,Groceries,Food and household shopping
+28/12/2024,Spotify,-4.99,Subscriptions,Music subscription
+28/12/2024,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/12/2024,Google One,-2.99,Subscriptions,Cloud storage
+29/12/2024,Monocafe,-25.69,Dining,"Coffee, lunch, or eating out"
+30/12/2024,Uber,-1.11,Transport,Commute or local travel
+30/12/2024,WOG,-13.40,Transport,Commute or local travel
+30/12/2024,Aroma Kava,-25.88,Dining,"Coffee, lunch, or eating out"
+31/12/2024,ATB,-18.36,Groceries,Food and household shopping
+31/12/2024,Uklon,-1.88,Transport,Commute or local travel
+31/12/2024,Uber,-5.52,Transport,Commute or local travel
+01/01/2025,Nova Systems Payroll,3224.57,Salary,Primary monthly salary
+02/01/2025,Dobrobut Clinic,-35.05,Health,Routine health purchase
+03/01/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/01/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+04/01/2025,Novus,-38.28,Groceries,Food and household shopping
+04/01/2025,Monocafe,-32.27,Dining,"Coffee, lunch, or eating out"
+05/01/2025,Landlord Transfer,-805.59,Housing,Monthly rent payment
+06/01/2025,Landlord Transfer,-883.20,Housing,Monthly rent payment
+06/01/2025,WOG,-12.26,Transport,Commute or local travel
+06/01/2025,Monocafe,-6.00,Dining,"Coffee, lunch, or eating out"
+07/01/2025,Novus,-55.14,Groceries,Food and household shopping
+07/01/2025,Novus,-24.74,Groceries,Food and household shopping
+07/01/2025,Uklon,-13.36,Transport,Commute or local travel
+07/01/2025,Lviv Croissants,-6.21,Dining,"Coffee, lunch, or eating out"
+08/01/2025,Kyiv Metro,-10.40,Transport,Commute or local travel
+08/01/2025,Sushi Master,-19.85,Dining,"Coffee, lunch, or eating out"
+08/01/2025,Aroma Kava,-17.53,Dining,"Coffee, lunch, or eating out"
+09/01/2025,ANC Pharmacy,-53.47,Health,Routine health purchase
+09/01/2025,Kyiv Metro,-5.96,Transport,Commute or local travel
+09/01/2025,Lviv Croissants,-6.28,Dining,"Coffee, lunch, or eating out"
+09/01/2025,Monocafe,-20.15,Dining,"Coffee, lunch, or eating out"
+10/01/2025,Yasno Electricity,-51.26,Utilities,Utility or connectivity bill
+10/01/2025,Kyivstar,-26.66,Utilities,Utility or connectivity bill
+10/01/2025,Novus,-83.40,Groceries,Food and household shopping
+10/01/2025,Sushi Master,-17.20,Dining,"Coffee, lunch, or eating out"
+10/01/2025,Steam,-21.41,Leisure,Entertainment or hobby spending
+11/01/2025,Water Utility,-41.91,Utilities,Utility or connectivity bill
+11/01/2025,Water Utility,-40.56,Utilities,Utility or connectivity bill
+11/01/2025,ATB,-70.33,Groceries,Food and household shopping
+11/01/2025,Aroma Kava,-23.23,Dining,"Coffee, lunch, or eating out"
+12/01/2025,Water Utility,-50.49,Utilities,Utility or connectivity bill
+12/01/2025,Yasno Electricity,-84.07,Utilities,Utility or connectivity bill
+13/01/2025,Aroma Kava,-10.84,Dining,"Coffee, lunch, or eating out"
+15/01/2025,Upwork Client,413.62,Freelance,Mid-month freelance payout
+15/01/2025,Novus,-74.04,Groceries,Food and household shopping
+15/01/2025,Rozetka,-28.36,Other,General shopping
+16/01/2025,Dobrobut Clinic,-46.52,Health,Routine health purchase
+17/01/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/01/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/01/2025,ATB,-66.24,Groceries,Food and household shopping
+17/01/2025,Uklon,-1.38,Transport,Commute or local travel
+17/01/2025,Uklon,-12.60,Transport,Commute or local travel
+20/01/2025,Metro,-41.71,Groceries,Food and household shopping
+20/01/2025,Bolt,-0.90,Transport,Commute or local travel
+20/01/2025,Sushi Master,-3.21,Dining,"Coffee, lunch, or eating out"
+20/01/2025,ANC Pharmacy,-91.72,Health,Unexpected pharmacy or clinic expense
+23/01/2025,WOG,-9.40,Transport,Commute or local travel
+23/01/2025,WOG,-11.30,Transport,Commute or local travel
+24/01/2025,Novus,-32.05,Groceries,Food and household shopping
+24/01/2025,WOG,-7.06,Transport,Commute or local travel
+24/01/2025,ANC Pharmacy,-175.71,Health,Unexpected pharmacy or clinic expense
+26/01/2025,Aroma Kava,-31.58,Dining,"Coffee, lunch, or eating out"
+27/01/2025,Uklon,-3.51,Transport,Commute or local travel
+28/01/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/01/2025,Google One,-2.99,Subscriptions,Cloud storage
+28/01/2025,ATB,-58.13,Groceries,Food and household shopping
+28/01/2025,Uklon,-5.14,Transport,Commute or local travel
+28/01/2025,Lviv Croissants,-21.62,Dining,"Coffee, lunch, or eating out"
+30/01/2025,Uber,-4.65,Transport,Commute or local travel
+30/01/2025,Bolt,-6.28,Transport,Commute or local travel
+30/01/2025,Sushi Master,-22.59,Dining,"Coffee, lunch, or eating out"
+30/01/2025,Puzata Hata,-20.21,Dining,"Coffee, lunch, or eating out"
+31/01/2025,Silpo,-94.77,Groceries,Food and household shopping
+31/01/2025,Uber,-10.44,Transport,Commute or local travel
+31/01/2025,Aroma Kava,-27.54,Dining,"Coffee, lunch, or eating out"
+31/01/2025,Sushi Master,-23.14,Dining,"Coffee, lunch, or eating out"
+31/01/2025,EVA,-49.02,Other,General shopping
+31/01/2025,Dobrobut Clinic,-134.53,Health,Unexpected pharmacy or clinic expense
+01/02/2025,Acme Corp Payroll,3100.36,Salary,Primary monthly salary
+01/02/2025,ATB,-54.07,Groceries,Food and household shopping
+01/02/2025,Aroma Kava,-15.46,Dining,"Coffee, lunch, or eating out"
+01/02/2025,Sushi Master,-23.33,Dining,"Coffee, lunch, or eating out"
+01/02/2025,Concert UA,-57.49,Leisure,Entertainment or hobby spending
+02/02/2025,Metro,-92.47,Groceries,Food and household shopping
+02/02/2025,Puzata Hata,-30.50,Dining,"Coffee, lunch, or eating out"
+03/02/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/02/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/02/2025,Kyiv Metro,-12.27,Transport,Commute or local travel
+04/02/2025,Metro,-34.07,Groceries,Food and household shopping
+05/02/2025,Landlord Transfer,-904.66,Housing,Monthly rent payment
+06/02/2025,Landlord Transfer,-866.37,Housing,Monthly rent payment
+06/02/2025,Monocafe,-15.99,Dining,"Coffee, lunch, or eating out"
+06/02/2025,Lviv Croissants,-21.13,Dining,"Coffee, lunch, or eating out"
+10/02/2025,Lanet Internet,-53.89,Utilities,Utility or connectivity bill
+10/02/2025,WOG,-13.17,Transport,Commute or local travel
+11/02/2025,Yasno Electricity,-58.74,Utilities,Utility or connectivity bill
+11/02/2025,Novus,-89.31,Groceries,Food and household shopping
+11/02/2025,Uber,-13.95,Transport,Commute or local travel
+12/02/2025,Water Utility,-93.70,Utilities,Utility or connectivity bill
+12/02/2025,Yasno Electricity,-83.02,Utilities,Utility or connectivity bill
+12/02/2025,Lviv Croissants,-16.91,Dining,"Coffee, lunch, or eating out"
+13/02/2025,Kyiv Metro,-2.15,Transport,Commute or local travel
+14/02/2025,Silpo,-72.12,Groceries,Food and household shopping
+14/02/2025,WOG,-10.84,Transport,Commute or local travel
+14/02/2025,Aroma Kava,-26.05,Dining,"Coffee, lunch, or eating out"
+15/02/2025,Consulting Transfer,500.70,Freelance,Mid-month freelance payout
+16/02/2025,ANC Pharmacy,-37.40,Health,Routine health purchase
+16/02/2025,ATB,-56.68,Groceries,Food and household shopping
+16/02/2025,Sushi Master,-37.92,Dining,"Coffee, lunch, or eating out"
+17/02/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/02/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/02/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/02/2025,Bolt,-10.39,Transport,Commute or local travel
+20/02/2025,Sushi Master,-23.54,Dining,"Coffee, lunch, or eating out"
+21/02/2025,Silpo,-74.09,Groceries,Food and household shopping
+21/02/2025,Silpo,-11.82,Groceries,Food and household shopping
+21/02/2025,Uklon,-2.91,Transport,Commute or local travel
+21/02/2025,Sushi Master,-5.78,Dining,"Coffee, lunch, or eating out"
+25/02/2025,Novus,-71.63,Groceries,Food and household shopping
+25/02/2025,Silpo,-9.80,Groceries,Food and household shopping
+25/02/2025,Uklon,-9.92,Transport,Commute or local travel
+25/02/2025,Comfy,-97.01,Other,General shopping
+27/02/2025,Bolt,-6.25,Transport,Commute or local travel
+27/02/2025,Aroma Kava,-11.88,Dining,"Coffee, lunch, or eating out"
+28/02/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/02/2025,ATB,-39.57,Groceries,Food and household shopping
+28/02/2025,Kyiv Metro,-2.77,Transport,Commute or local travel
+01/03/2025,Nova Systems Payroll,3225.29,Salary,Primary monthly salary
+01/03/2025,ATB,-68.24,Groceries,Food and household shopping
+01/03/2025,Novus,-37.33,Groceries,Food and household shopping
+02/03/2025,Silpo,-23.22,Groceries,Food and household shopping
+02/03/2025,Monocafe,-10.66,Dining,"Coffee, lunch, or eating out"
+03/03/2025,Google One,-2.99,Subscriptions,Cloud storage
+05/03/2025,Landlord Transfer,-859.39,Housing,Monthly rent payment
+05/03/2025,Lviv Croissants,-14.92,Dining,"Coffee, lunch, or eating out"
+06/03/2025,Landlord Transfer,-834.24,Housing,Monthly rent payment
+06/03/2025,Metro,-35.42,Groceries,Food and household shopping
+06/03/2025,Puzata Hata,-13.33,Dining,"Coffee, lunch, or eating out"
+08/03/2025,Silpo,-49.17,Groceries,Food and household shopping
+08/03/2025,Metro,-28.67,Groceries,Food and household shopping
+09/03/2025,Silpo,-53.18,Groceries,Food and household shopping
+09/03/2025,Multiplex,-49.88,Leisure,Entertainment or hobby spending
+10/03/2025,Lanet Internet,-85.40,Utilities,Utility or connectivity bill
+10/03/2025,Water Utility,-50.29,Utilities,Utility or connectivity bill
+10/03/2025,Kyiv Metro,-2.83,Transport,Commute or local travel
+10/03/2025,Lviv Croissants,-7.49,Dining,"Coffee, lunch, or eating out"
+11/03/2025,Yasno Electricity,-49.66,Utilities,Utility or connectivity bill
+12/03/2025,Water Utility,-69.41,Utilities,Utility or connectivity bill
+12/03/2025,Yasno Electricity,-71.63,Utilities,Utility or connectivity bill
+12/03/2025,Novus,-52.60,Groceries,Food and household shopping
+12/03/2025,WOG,-10.79,Transport,Commute or local travel
+12/03/2025,ANC Pharmacy,-51.49,Health,Unexpected pharmacy or clinic expense
+13/03/2025,ATB,-84.90,Groceries,Food and household shopping
+13/03/2025,Sushi Master,-21.25,Dining,"Coffee, lunch, or eating out"
+14/03/2025,Metro,-18.94,Groceries,Food and household shopping
+14/03/2025,Steam,-76.09,Leisure,Entertainment or hobby spending
+15/03/2025,Consulting Transfer,222.83,Freelance,Mid-month freelance payout
+15/03/2025,ATB,-81.15,Groceries,Food and household shopping
+15/03/2025,Monocafe,-26.90,Dining,"Coffee, lunch, or eating out"
+15/03/2025,Monocafe,-10.65,Dining,"Coffee, lunch, or eating out"
+16/03/2025,Dobrobut Clinic,-24.60,Health,Routine health purchase
+17/03/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/03/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+18/03/2025,Novus,-27.40,Groceries,Food and household shopping
+18/03/2025,Bolt,-3.75,Transport,Commute or local travel
+18/03/2025,Rozetka,-83.51,Other,General shopping
+20/03/2025,Lviv Croissants,-17.07,Dining,"Coffee, lunch, or eating out"
+20/03/2025,Sushi Master,-21.23,Dining,"Coffee, lunch, or eating out"
+21/03/2025,Dobrobut Clinic,-28.72,Health,Unexpected pharmacy or clinic expense
+23/03/2025,ANC Pharmacy,-19.68,Health,Routine health purchase
+23/03/2025,Monocafe,-15.01,Dining,"Coffee, lunch, or eating out"
+23/03/2025,Lviv Croissants,-15.85,Dining,"Coffee, lunch, or eating out"
+24/03/2025,Sushi Master,-26.06,Dining,"Coffee, lunch, or eating out"
+25/03/2025,Novus,-59.35,Groceries,Food and household shopping
+25/03/2025,Uber,-13.52,Transport,Commute or local travel
+28/03/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/03/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/03/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+29/03/2025,ATB,-56.27,Groceries,Food and household shopping
+29/03/2025,Lviv Croissants,-15.68,Dining,"Coffee, lunch, or eating out"
+30/03/2025,ATB,-55.17,Groceries,Food and household shopping
+30/03/2025,Lviv Croissants,-29.44,Dining,"Coffee, lunch, or eating out"
+31/03/2025,WOG,-6.17,Transport,Commute or local travel
+31/03/2025,Uklon,-2.48,Transport,Commute or local travel
+01/04/2025,Nova Systems Payroll,2786.50,Salary,Primary monthly salary
+01/04/2025,ATB,-67.19,Groceries,Food and household shopping
+01/04/2025,Uklon,-4.66,Transport,Commute or local travel
+01/04/2025,Uber,-11.41,Transport,Commute or local travel
+01/04/2025,Lviv Croissants,-5.86,Dining,"Coffee, lunch, or eating out"
+01/04/2025,Monocafe,-16.99,Dining,"Coffee, lunch, or eating out"
+02/04/2025,Kyiv Metro,-5.51,Transport,Commute or local travel
+02/04/2025,Monocafe,-25.58,Dining,"Coffee, lunch, or eating out"
+02/04/2025,Monocafe,-5.65,Dining,"Coffee, lunch, or eating out"
+02/04/2025,Comfy,-50.41,Other,General shopping
+03/04/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+05/04/2025,Landlord Transfer,-843.78,Housing,Monthly rent payment
+06/04/2025,Landlord Transfer,-812.44,Housing,Monthly rent payment
+08/04/2025,ATB,-53.52,Groceries,Food and household shopping
+08/04/2025,WOG,-8.72,Transport,Commute or local travel
+08/04/2025,Aroma Kava,-22.92,Dining,"Coffee, lunch, or eating out"
+09/04/2025,Apteka Dobre,-26.83,Health,Routine health purchase
+09/04/2025,WOG,-11.97,Transport,Commute or local travel
+09/04/2025,Aroma Kava,-17.18,Dining,"Coffee, lunch, or eating out"
+10/04/2025,Lanet Internet,-21.49,Utilities,Utility or connectivity bill
+10/04/2025,Kyiv Metro,-5.09,Transport,Commute or local travel
+10/04/2025,Sushi Master,-23.35,Dining,"Coffee, lunch, or eating out"
+10/04/2025,Monocafe,-11.19,Dining,"Coffee, lunch, or eating out"
+10/04/2025,Rozetka,-92.07,Other,General shopping
+11/04/2025,Lanet Internet,-28.24,Utilities,Utility or connectivity bill
+11/04/2025,Water Utility,-36.88,Utilities,Utility or connectivity bill
+12/04/2025,Water Utility,-94.19,Utilities,Utility or connectivity bill
+12/04/2025,ATB,-57.30,Groceries,Food and household shopping
+12/04/2025,Multiplex,-77.48,Leisure,Entertainment or hobby spending
+12/04/2025,Epicentr,-66.88,Other,General shopping
+14/04/2025,Puzata Hata,-10.21,Dining,"Coffee, lunch, or eating out"
+14/04/2025,ANC Pharmacy,-136.81,Health,Unexpected pharmacy or clinic expense
+15/04/2025,Metro,-80.06,Groceries,Food and household shopping
+15/04/2025,Metro,-38.38,Groceries,Food and household shopping
+15/04/2025,Kyiv Metro,-6.67,Transport,Commute or local travel
+15/04/2025,Monocafe,-13.62,Dining,"Coffee, lunch, or eating out"
+15/04/2025,Puzata Hata,-17.45,Dining,"Coffee, lunch, or eating out"
+16/04/2025,ANC Pharmacy,-19.40,Health,Routine health purchase
+16/04/2025,Silpo,-55.08,Groceries,Food and household shopping
+16/04/2025,Uklon,-14.28,Transport,Commute or local travel
+16/04/2025,Rozetka,-99.21,Other,General shopping
+17/04/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/04/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/04/2025,Kyiv Metro,-7.07,Transport,Commute or local travel
+17/04/2025,Uklon,-8.71,Transport,Commute or local travel
+17/04/2025,Aroma Kava,-22.96,Dining,"Coffee, lunch, or eating out"
+19/04/2025,Novus,-68.54,Groceries,Food and household shopping
+20/04/2025,Novus,-39.63,Groceries,Food and household shopping
+20/04/2025,Lviv Croissants,-11.59,Dining,"Coffee, lunch, or eating out"
+20/04/2025,Sushi Master,-29.65,Dining,"Coffee, lunch, or eating out"
+21/04/2025,ATB,-93.77,Groceries,Food and household shopping
+21/04/2025,Kyiv Metro,-12.29,Transport,Commute or local travel
+22/04/2025,Silpo,-67.45,Groceries,Food and household shopping
+22/04/2025,Kyiv Metro,-7.38,Transport,Commute or local travel
+23/04/2025,ANC Pharmacy,-23.37,Health,Routine health purchase
+23/04/2025,Uber,-13.98,Transport,Commute or local travel
+23/04/2025,Sushi Master,-11.85,Dining,"Coffee, lunch, or eating out"
+25/04/2025,ATB,-36.62,Groceries,Food and household shopping
+25/04/2025,Uklon,-14.41,Transport,Commute or local travel
+25/04/2025,Ukrzaliznytsia,-56.98,Transport,Intercity or travel-related transport
+27/04/2025,ATB,-63.75,Groceries,Food and household shopping
+28/04/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+29/04/2025,Novus,-67.19,Groceries,Food and household shopping
+30/04/2025,Silpo,-47.92,Groceries,Food and household shopping
+30/04/2025,Uber,-3.32,Transport,Commute or local travel
+01/05/2025,Nova Systems Payroll,2931.50,Salary,Primary monthly salary
+01/05/2025,Epicentr,-19.15,Other,General shopping
+01/05/2025,Dobrobut Clinic,-102.14,Health,Unexpected pharmacy or clinic expense
+02/05/2025,Metro,-71.90,Groceries,Food and household shopping
+02/05/2025,Metro,-27.54,Groceries,Food and household shopping
+02/05/2025,Uber,-10.80,Transport,Commute or local travel
+02/05/2025,Concert UA,-81.52,Leisure,Entertainment or hobby spending
+03/05/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/05/2025,Spotify,-4.99,Subscriptions,Music subscription
+03/05/2025,Google One,-2.99,Subscriptions,Cloud storage
+03/05/2025,Metro,-44.18,Groceries,Food and household shopping
+03/05/2025,Book Store,-24.44,Leisure,Entertainment or hobby spending
+03/05/2025,EVA,-49.65,Other,General shopping
+05/05/2025,Landlord Transfer,-841.32,Housing,Monthly rent payment
+05/05/2025,ATB,-19.95,Groceries,Food and household shopping
+05/05/2025,Uklon,-8.25,Transport,Commute or local travel
+05/05/2025,Kyiv Metro,-7.70,Transport,Commute or local travel
+05/05/2025,Epicentr,-45.25,Other,General shopping
+05/05/2025,Dobrobut Clinic,-43.32,Health,Unexpected pharmacy or clinic expense
+06/05/2025,Landlord Transfer,-844.17,Housing,Monthly rent payment
+06/05/2025,ATB,-29.47,Groceries,Food and household shopping
+06/05/2025,Sushi Master,-19.35,Dining,"Coffee, lunch, or eating out"
+06/05/2025,Lviv Croissants,-25.68,Dining,"Coffee, lunch, or eating out"
+06/05/2025,EVA,-80.73,Other,General shopping
+06/05/2025,SkyUp,-177.35,Transport,Intercity or travel-related transport
+07/05/2025,WOG,-2.45,Transport,Commute or local travel
+09/05/2025,ATB,-82.40,Groceries,Food and household shopping
+09/05/2025,ATB,-33.98,Groceries,Food and household shopping
+09/05/2025,Kyiv Metro,-2.82,Transport,Commute or local travel
+09/05/2025,Uklon,-3.19,Transport,Commute or local travel
+10/05/2025,Yasno Electricity,-13.30,Utilities,Utility or connectivity bill
+10/05/2025,Silpo,-31.81,Groceries,Food and household shopping
+10/05/2025,Novus,-32.03,Groceries,Food and household shopping
+10/05/2025,Puzata Hata,-30.72,Dining,"Coffee, lunch, or eating out"
+10/05/2025,Book Store,-57.63,Leisure,Entertainment or hobby spending
+11/05/2025,Lanet Internet,-62.80,Utilities,Utility or connectivity bill
+11/05/2025,Puzata Hata,-23.85,Dining,"Coffee, lunch, or eating out"
+11/05/2025,Multiplex,-49.30,Leisure,Entertainment or hobby spending
+12/05/2025,Yasno Electricity,-34.94,Utilities,Utility or connectivity bill
+13/05/2025,Novus,-51.47,Groceries,Food and household shopping
+13/05/2025,Uber,-7.06,Transport,Commute or local travel
+15/05/2025,ATB,-74.81,Groceries,Food and household shopping
+15/05/2025,Kyiv Metro,-7.31,Transport,Commute or local travel
+15/05/2025,Lviv Croissants,-8.40,Dining,"Coffee, lunch, or eating out"
+17/05/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/05/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/05/2025,Novus,-44.46,Groceries,Food and household shopping
+17/05/2025,ATB,-28.52,Groceries,Food and household shopping
+17/05/2025,Sushi Master,-13.35,Dining,"Coffee, lunch, or eating out"
+18/05/2025,Book Store,-33.87,Leisure,Entertainment or hobby spending
+21/05/2025,Rozetka,-60.54,Other,General shopping
+21/05/2025,Apteka Dobre,-138.43,Health,Unexpected pharmacy or clinic expense
+22/05/2025,Kyiv Metro,-5.05,Transport,Commute or local travel
+22/05/2025,Booking.com,-137.34,Transport,Intercity or travel-related transport
+23/05/2025,Silpo,-66.77,Groceries,Food and household shopping
+23/05/2025,Uklon,-8.12,Transport,Commute or local travel
+23/05/2025,Lviv Croissants,-26.65,Dining,"Coffee, lunch, or eating out"
+25/05/2025,Metro,-47.49,Groceries,Food and household shopping
+26/05/2025,WOG,-7.41,Transport,Commute or local travel
+26/05/2025,Bolt,-12.75,Transport,Commute or local travel
+27/05/2025,Metro,-46.71,Groceries,Food and household shopping
+27/05/2025,Silpo,-24.53,Groceries,Food and household shopping
+27/05/2025,Uklon,-12.13,Transport,Commute or local travel
+28/05/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/05/2025,Google One,-2.99,Subscriptions,Cloud storage
+28/05/2025,Silpo,-91.79,Groceries,Food and household shopping
+28/05/2025,Kyiv Metro,-10.38,Transport,Commute or local travel
+28/05/2025,Monocafe,-26.80,Dining,"Coffee, lunch, or eating out"
+28/05/2025,Lviv Croissants,-10.33,Dining,"Coffee, lunch, or eating out"
+29/05/2025,WOG,-12.26,Transport,Commute or local travel
+30/05/2025,Metro,-82.83,Groceries,Food and household shopping
+30/05/2025,Uklon,-13.12,Transport,Commute or local travel
+30/05/2025,Aroma Kava,-15.11,Dining,"Coffee, lunch, or eating out"
+30/05/2025,Comfy,-46.61,Other,General shopping
+31/05/2025,ATB,-31.50,Groceries,Food and household shopping
+31/05/2025,Silpo,-13.48,Groceries,Food and household shopping
+31/05/2025,Aroma Kava,-10.05,Dining,"Coffee, lunch, or eating out"
+01/06/2025,Acme Corp Payroll,2904.67,Salary,Primary monthly salary
+01/06/2025,Metro,-19.92,Groceries,Food and household shopping
+02/06/2025,ANC Pharmacy,-41.95,Health,Routine health purchase
+03/06/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/06/2025,Metro,-41.72,Groceries,Food and household shopping
+03/06/2025,Uklon,-5.76,Transport,Commute or local travel
+03/06/2025,Puzata Hata,-17.59,Dining,"Coffee, lunch, or eating out"
+05/06/2025,Landlord Transfer,-916.62,Housing,Monthly rent payment
+05/06/2025,Uklon,-1.66,Transport,Commute or local travel
+05/06/2025,Sushi Master,-13.69,Dining,"Coffee, lunch, or eating out"
+06/06/2025,Landlord Transfer,-902.40,Housing,Monthly rent payment
+06/06/2025,Metro,-52.20,Groceries,Food and household shopping
+06/06/2025,Sushi Master,-27.26,Dining,"Coffee, lunch, or eating out"
+07/06/2025,Novus,-58.45,Groceries,Food and household shopping
+07/06/2025,Monocafe,-30.20,Dining,"Coffee, lunch, or eating out"
+07/06/2025,Rozetka Games,-57.55,Leisure,Entertainment or hobby spending
+08/06/2025,Aroma Kava,-7.35,Dining,"Coffee, lunch, or eating out"
+09/06/2025,Dobrobut Clinic,-27.72,Health,Routine health purchase
+10/06/2025,Lanet Internet,-26.89,Utilities,Utility or connectivity bill
+11/06/2025,Lanet Internet,-94.53,Utilities,Utility or connectivity bill
+11/06/2025,Kyiv Metro,-12.71,Transport,Commute or local travel
+11/06/2025,Gift Transfer,94.50,Income,One-off incoming transfer
+12/06/2025,Yasno Electricity,-38.53,Utilities,Utility or connectivity bill
+13/06/2025,Novus,-88.23,Groceries,Food and household shopping
+13/06/2025,Uber,-9.59,Transport,Commute or local travel
+15/06/2025,Consulting Transfer,514.74,Freelance,Mid-month freelance payout
+15/06/2025,Aroma Kava,-10.38,Dining,"Coffee, lunch, or eating out"
+15/06/2025,Sushi Master,-17.94,Dining,"Coffee, lunch, or eating out"
+18/06/2025,Novus,-19.34,Groceries,Food and household shopping
+18/06/2025,WOG,-12.01,Transport,Commute or local travel
+19/06/2025,ATB,-71.46,Groceries,Food and household shopping
+19/06/2025,Kyiv Metro,-14.24,Transport,Commute or local travel
+19/06/2025,Uber,-10.30,Transport,Commute or local travel
+19/06/2025,Monocafe,-21.93,Dining,"Coffee, lunch, or eating out"
+19/06/2025,Ukrzaliznytsia,-183.45,Transport,Intercity or travel-related transport
+20/06/2025,Silpo,-18.79,Groceries,Food and household shopping
+20/06/2025,Steam,-77.49,Leisure,Entertainment or hobby spending
+20/06/2025,SkyUp,-67.75,Transport,Intercity or travel-related transport
+21/06/2025,ATB,-74.10,Groceries,Food and household shopping
+21/06/2025,Monocafe,-32.23,Dining,"Coffee, lunch, or eating out"
+21/06/2025,Puzata Hata,-22.92,Dining,"Coffee, lunch, or eating out"
+21/06/2025,Apteka Dobre,-137.43,Health,Unexpected pharmacy or clinic expense
+23/06/2025,Apteka Dobre,-42.92,Health,Routine health purchase
+23/06/2025,Uber,-3.99,Transport,Commute or local travel
+23/06/2025,Uklon,-11.26,Transport,Commute or local travel
+23/06/2025,Aroma Kava,-6.40,Dining,"Coffee, lunch, or eating out"
+23/06/2025,Lviv Croissants,-20.62,Dining,"Coffee, lunch, or eating out"
+24/06/2025,Metro,-70.90,Groceries,Food and household shopping
+24/06/2025,Kyiv Metro,-14.30,Transport,Commute or local travel
+24/06/2025,Sushi Master,-24.03,Dining,"Coffee, lunch, or eating out"
+24/06/2025,Aroma Kava,-26.48,Dining,"Coffee, lunch, or eating out"
+25/06/2025,WOG,-6.35,Transport,Commute or local travel
+25/06/2025,Bolt,-14.19,Transport,Commute or local travel
+25/06/2025,Lviv Croissants,-11.47,Dining,"Coffee, lunch, or eating out"
+27/06/2025,Novus,-94.04,Groceries,Food and household shopping
+27/06/2025,Kyiv Metro,-2.56,Transport,Commute or local travel
+27/06/2025,Dobrobut Clinic,-35.58,Health,Unexpected pharmacy or clinic expense
+28/06/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/06/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/06/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/06/2025,Google One,-2.99,Subscriptions,Cloud storage
+29/06/2025,Lviv Croissants,-21.93,Dining,"Coffee, lunch, or eating out"
+29/06/2025,Book Store,-35.11,Leisure,Entertainment or hobby spending
+29/06/2025,Apteka Dobre,-91.71,Health,Unexpected pharmacy or clinic expense
+30/06/2025,Uklon,-8.47,Transport,Commute or local travel
+30/06/2025,Bolt,-12.93,Transport,Commute or local travel
+01/07/2025,Nova Systems Payroll,3175.61,Salary,Primary monthly salary
+01/07/2025,Metro,-57.01,Groceries,Food and household shopping
+01/07/2025,Uklon,-6.04,Transport,Commute or local travel
+02/07/2025,Dobrobut Clinic,-47.95,Health,Routine health purchase
+02/07/2025,Uklon,-5.59,Transport,Commute or local travel
+02/07/2025,Uber,-6.50,Transport,Commute or local travel
+03/07/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/07/2025,Spotify,-4.99,Subscriptions,Music subscription
+03/07/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/07/2025,Google One,-2.99,Subscriptions,Cloud storage
+05/07/2025,Landlord Transfer,-860.16,Housing,Monthly rent payment
+06/07/2025,Landlord Transfer,-827.04,Housing,Monthly rent payment
+06/07/2025,Sushi Master,-17.63,Dining,"Coffee, lunch, or eating out"
+06/07/2025,Multiplex,-57.29,Leisure,Entertainment or hobby spending
+09/07/2025,Apteka Dobre,-30.46,Health,Routine health purchase
+09/07/2025,Uklon,-1.94,Transport,Commute or local travel
+10/07/2025,Lanet Internet,-67.74,Utilities,Utility or connectivity bill
+10/07/2025,Yasno Electricity,-85.11,Utilities,Utility or connectivity bill
+10/07/2025,Kyiv Metro,-9.89,Transport,Commute or local travel
+10/07/2025,Sushi Master,-23.22,Dining,"Coffee, lunch, or eating out"
+10/07/2025,ANC Pharmacy,-56.10,Health,Unexpected pharmacy or clinic expense
+11/07/2025,Water Utility,-82.06,Utilities,Utility or connectivity bill
+11/07/2025,Lanet Internet,-38.45,Utilities,Utility or connectivity bill
+12/07/2025,Water Utility,-65.62,Utilities,Utility or connectivity bill
+12/07/2025,Water Utility,-69.01,Utilities,Utility or connectivity bill
+12/07/2025,Silpo,-29.55,Groceries,Food and household shopping
+12/07/2025,Novus,-16.35,Groceries,Food and household shopping
+12/07/2025,Monocafe,-19.96,Dining,"Coffee, lunch, or eating out"
+12/07/2025,Multiplex,-29.73,Leisure,Entertainment or hobby spending
+14/07/2025,Kyiv Metro,-12.69,Transport,Commute or local travel
+15/07/2025,Silpo,-56.52,Groceries,Food and household shopping
+15/07/2025,WOG,-13.82,Transport,Commute or local travel
+15/07/2025,Monocafe,-8.95,Dining,"Coffee, lunch, or eating out"
+17/07/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/07/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/07/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/07/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/07/2025,Dobrobut Clinic,-107.69,Health,Unexpected pharmacy or clinic expense
+18/07/2025,Novus,-70.57,Groceries,Food and household shopping
+18/07/2025,Dobrobut Clinic,-174.85,Health,Unexpected pharmacy or clinic expense
+22/07/2025,Novus,-89.42,Groceries,Food and household shopping
+22/07/2025,Uklon,-11.19,Transport,Commute or local travel
+22/07/2025,Aroma Kava,-25.90,Dining,"Coffee, lunch, or eating out"
+25/07/2025,Novus,-80.63,Groceries,Food and household shopping
+25/07/2025,Bolt,-1.61,Transport,Commute or local travel
+25/07/2025,Bolt,-9.47,Transport,Commute or local travel
+25/07/2025,Lviv Croissants,-10.64,Dining,"Coffee, lunch, or eating out"
+25/07/2025,Puzata Hata,-5.06,Dining,"Coffee, lunch, or eating out"
+25/07/2025,Steam,-63.23,Leisure,Entertainment or hobby spending
+26/07/2025,Novus,-38.07,Groceries,Food and household shopping
+26/07/2025,Steam,-40.50,Leisure,Entertainment or hobby spending
+27/07/2025,ATB,-61.01,Groceries,Food and household shopping
+28/07/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/07/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/07/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/07/2025,Google One,-2.99,Subscriptions,Cloud storage
+29/07/2025,Metro,-52.94,Groceries,Food and household shopping
+29/07/2025,Uklon,-3.49,Transport,Commute or local travel
+29/07/2025,Puzata Hata,-6.25,Dining,"Coffee, lunch, or eating out"
+30/07/2025,WOG,-4.46,Transport,Commute or local travel
+31/07/2025,Sushi Master,-12.59,Dining,"Coffee, lunch, or eating out"
+31/07/2025,Aroma Kava,-21.40,Dining,"Coffee, lunch, or eating out"
+31/07/2025,Rozetka,-66.59,Other,General shopping
+01/08/2025,Nova Systems Payroll,2770.86,Salary,Primary monthly salary
+01/08/2025,Silpo,-46.56,Groceries,Food and household shopping
+01/08/2025,Uklon,-7.75,Transport,Commute or local travel
+01/08/2025,Book Store,-33.12,Leisure,Entertainment or hobby spending
+02/08/2025,ANC Pharmacy,-54.01,Health,Routine health purchase
+03/08/2025,Spotify,-4.99,Subscriptions,Music subscription
+03/08/2025,Google One,-2.99,Subscriptions,Cloud storage
+03/08/2025,Puzata Hata,-30.44,Dining,"Coffee, lunch, or eating out"
+04/08/2025,Uber,-7.25,Transport,Commute or local travel
+04/08/2025,Kyiv Metro,-14.43,Transport,Commute or local travel
+04/08/2025,Sushi Master,-20.73,Dining,"Coffee, lunch, or eating out"
+05/08/2025,Landlord Transfer,-828.94,Housing,Monthly rent payment
+05/08/2025,Novus,-82.29,Groceries,Food and household shopping
+05/08/2025,Uber,-3.79,Transport,Commute or local travel
+06/08/2025,Landlord Transfer,-874.77,Housing,Monthly rent payment
+06/08/2025,Dobrobut Clinic,-130.60,Health,Unexpected pharmacy or clinic expense
+07/08/2025,Kyiv Metro,-1.29,Transport,Commute or local travel
+08/08/2025,Metro,-68.53,Groceries,Food and household shopping
+08/08/2025,WOG,-10.89,Transport,Commute or local travel
+08/08/2025,Aroma Kava,-23.04,Dining,"Coffee, lunch, or eating out"
+08/08/2025,Comfy,-18.93,Other,General shopping
+09/08/2025,Metro,-34.03,Groceries,Food and household shopping
+09/08/2025,Novus,-34.50,Groceries,Food and household shopping
+10/08/2025,Yasno Electricity,-41.80,Utilities,Utility or connectivity bill
+10/08/2025,Aroma Kava,-18.42,Dining,"Coffee, lunch, or eating out"
+11/08/2025,Lanet Internet,-19.71,Utilities,Utility or connectivity bill
+11/08/2025,Water Utility,-92.78,Utilities,Utility or connectivity bill
+12/08/2025,Lanet Internet,-36.93,Utilities,Utility or connectivity bill
+12/08/2025,Yasno Electricity,-68.80,Utilities,Utility or connectivity bill
+12/08/2025,Silpo,-50.94,Groceries,Food and household shopping
+12/08/2025,Silpo,-26.73,Groceries,Food and household shopping
+12/08/2025,Kyiv Metro,-6.52,Transport,Commute or local travel
+13/08/2025,ATB,-68.94,Groceries,Food and household shopping
+13/08/2025,Epicentr,-52.79,Other,General shopping
+14/08/2025,Bolt,-11.92,Transport,Commute or local travel
+14/08/2025,Monocafe,-18.10,Dining,"Coffee, lunch, or eating out"
+14/08/2025,Ukrzaliznytsia,-123.86,Transport,Intercity or travel-related transport
+15/08/2025,Consulting Transfer,593.58,Freelance,Mid-month freelance payout
+15/08/2025,Novus,-65.62,Groceries,Food and household shopping
+17/08/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/08/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/08/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+19/08/2025,Metro,-74.89,Groceries,Food and household shopping
+20/08/2025,Dobrobut Clinic,-26.22,Health,Unexpected pharmacy or clinic expense
+21/08/2025,Uklon,-10.84,Transport,Commute or local travel
+21/08/2025,Lviv Croissants,-15.83,Dining,"Coffee, lunch, or eating out"
+22/08/2025,Silpo,-62.38,Groceries,Food and household shopping
+22/08/2025,Metro,-17.11,Groceries,Food and household shopping
+22/08/2025,Sushi Master,-19.15,Dining,"Coffee, lunch, or eating out"
+22/08/2025,EVA,-40.23,Other,General shopping
+23/08/2025,Dobrobut Clinic,-43.34,Health,Routine health purchase
+25/08/2025,Bolt,-7.32,Transport,Commute or local travel
+26/08/2025,Metro,-25.77,Groceries,Food and household shopping
+27/08/2025,Uber,-7.75,Transport,Commute or local travel
+27/08/2025,Lviv Croissants,-8.67,Dining,"Coffee, lunch, or eating out"
+27/08/2025,Aroma Kava,-8.60,Dining,"Coffee, lunch, or eating out"
+28/08/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/08/2025,Metro,-21.88,Groceries,Food and household shopping
+30/08/2025,ATB,-27.09,Groceries,Food and household shopping
+30/08/2025,ATB,-38.97,Groceries,Food and household shopping
+31/08/2025,Monocafe,-37.03,Dining,"Coffee, lunch, or eating out"
+31/08/2025,Sushi Master,-13.85,Dining,"Coffee, lunch, or eating out"
+01/09/2025,Acme Corp Payroll,3020.71,Salary,Primary monthly salary
+01/09/2025,Kyiv Metro,-11.80,Transport,Commute or local travel
+02/09/2025,Silpo,-73.26,Groceries,Food and household shopping
+02/09/2025,Bolt,-14.25,Transport,Commute or local travel
+02/09/2025,Puzata Hata,-3.93,Dining,"Coffee, lunch, or eating out"
+03/09/2025,Spotify,-4.99,Subscriptions,Music subscription
+03/09/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/09/2025,Google One,-2.99,Subscriptions,Cloud storage
+03/09/2025,Uber,-13.27,Transport,Commute or local travel
+04/09/2025,Uklon,-6.91,Transport,Commute or local travel
+05/09/2025,Landlord Transfer,-785.18,Housing,Monthly rent payment
+05/09/2025,ATB,-74.98,Groceries,Food and household shopping
+05/09/2025,WOG,-3.81,Transport,Commute or local travel
+05/09/2025,Dobrobut Clinic,-148.47,Health,Unexpected pharmacy or clinic expense
+06/09/2025,Landlord Transfer,-896.51,Housing,Monthly rent payment
+06/09/2025,Silpo,-56.91,Groceries,Food and household shopping
+06/09/2025,Multiplex,-47.57,Leisure,Entertainment or hobby spending
+06/09/2025,Rozetka,-75.79,Other,General shopping
+06/09/2025,Gift Transfer,111.19,Income,One-off incoming transfer
+09/09/2025,ANC Pharmacy,-25.12,Health,Routine health purchase
+09/09/2025,Metro,-50.78,Groceries,Food and household shopping
+09/09/2025,Silpo,-10.79,Groceries,Food and household shopping
+09/09/2025,Uber,-3.82,Transport,Commute or local travel
+09/09/2025,WOG,-5.92,Transport,Commute or local travel
+09/09/2025,Aroma Kava,-22.47,Dining,"Coffee, lunch, or eating out"
+10/09/2025,Lanet Internet,-80.38,Utilities,Utility or connectivity bill
+10/09/2025,ATB,-72.76,Groceries,Food and household shopping
+11/09/2025,Water Utility,-88.50,Utilities,Utility or connectivity bill
+11/09/2025,Kyivstar,-61.93,Utilities,Utility or connectivity bill
+11/09/2025,Silpo,-62.03,Groceries,Food and household shopping
+11/09/2025,Uklon,-5.05,Transport,Commute or local travel
+11/09/2025,Kyiv Metro,-5.02,Transport,Commute or local travel
+11/09/2025,Sushi Master,-22.59,Dining,"Coffee, lunch, or eating out"
+11/09/2025,Aroma Kava,-4.22,Dining,"Coffee, lunch, or eating out"
+12/09/2025,Water Utility,-17.61,Utilities,Utility or connectivity bill
+12/09/2025,Kyivstar,-46.66,Utilities,Utility or connectivity bill
+12/09/2025,Metro,-87.32,Groceries,Food and household shopping
+12/09/2025,Bolt,-9.14,Transport,Commute or local travel
+14/09/2025,Aroma Kava,-34.48,Dining,"Coffee, lunch, or eating out"
+15/09/2025,Upwork Client,461.25,Freelance,Mid-month freelance payout
+15/09/2025,Silpo,-91.55,Groceries,Food and household shopping
+15/09/2025,Dobrobut Clinic,-127.03,Health,Unexpected pharmacy or clinic expense
+16/09/2025,Apteka Dobre,-47.11,Health,Routine health purchase
+17/09/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/09/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/09/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/09/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/09/2025,WOG,-1.23,Transport,Commute or local travel
+17/09/2025,Uklon,-5.22,Transport,Commute or local travel
+17/09/2025,Aroma Kava,-16.54,Dining,"Coffee, lunch, or eating out"
+18/09/2025,Novus,-65.31,Groceries,Food and household shopping
+18/09/2025,Uber,-4.95,Transport,Commute or local travel
+18/09/2025,Sushi Master,-11.11,Dining,"Coffee, lunch, or eating out"
+18/09/2025,Dobrobut Clinic,-62.14,Health,Unexpected pharmacy or clinic expense
+19/09/2025,Silpo,-47.65,Groceries,Food and household shopping
+19/09/2025,Uber,-8.42,Transport,Commute or local travel
+22/09/2025,Bolt,-5.98,Transport,Commute or local travel
+23/09/2025,Dobrobut Clinic,-35.19,Health,Routine health purchase
+23/09/2025,Metro,-18.04,Groceries,Food and household shopping
+23/09/2025,Uklon,-10.15,Transport,Commute or local travel
+24/09/2025,Silpo,-24.91,Groceries,Food and household shopping
+26/09/2025,Novus,-72.50,Groceries,Food and household shopping
+26/09/2025,Kyiv Metro,-5.55,Transport,Commute or local travel
+27/09/2025,Metro,-31.36,Groceries,Food and household shopping
+27/09/2025,Silpo,-33.92,Groceries,Food and household shopping
+27/09/2025,Comfy,-15.03,Other,General shopping
+28/09/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/09/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/09/2025,Apteka Dobre,-96.72,Health,Unexpected pharmacy or clinic expense
+29/09/2025,Novus,-39.65,Groceries,Food and household shopping
+29/09/2025,Bolt,-9.40,Transport,Commute or local travel
+29/09/2025,Aroma Kava,-12.07,Dining,"Coffee, lunch, or eating out"
+29/09/2025,Gift Transfer,246.70,Income,One-off incoming transfer
+30/09/2025,Metro,-39.36,Groceries,Food and household shopping
+30/09/2025,ATB,-13.80,Groceries,Food and household shopping
+30/09/2025,WOG,-10.18,Transport,Commute or local travel
+30/09/2025,Puzata Hata,-21.65,Dining,"Coffee, lunch, or eating out"
+01/10/2025,Acme Corp Payroll,2950.70,Salary,Primary monthly salary
+02/10/2025,ANC Pharmacy,-38.72,Health,Routine health purchase
+02/10/2025,Uklon,-12.51,Transport,Commute or local travel
+02/10/2025,Lviv Croissants,-9.85,Dining,"Coffee, lunch, or eating out"
+03/10/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/10/2025,Spotify,-4.99,Subscriptions,Music subscription
+03/10/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/10/2025,Google One,-2.99,Subscriptions,Cloud storage
+03/10/2025,Silpo,-24.30,Groceries,Food and household shopping
+03/10/2025,ATB,-41.67,Groceries,Food and household shopping
+03/10/2025,Puzata Hata,-9.25,Dining,"Coffee, lunch, or eating out"
+03/10/2025,Monocafe,-11.23,Dining,"Coffee, lunch, or eating out"
+03/10/2025,Rozetka,-59.04,Other,General shopping
+04/10/2025,Novus,-36.35,Groceries,Food and household shopping
+04/10/2025,Novus,-36.31,Groceries,Food and household shopping
+04/10/2025,Lviv Croissants,-8.33,Dining,"Coffee, lunch, or eating out"
+04/10/2025,Monocafe,-25.83,Dining,"Coffee, lunch, or eating out"
+05/10/2025,Landlord Transfer,-823.86,Housing,Monthly rent payment
+06/10/2025,Landlord Transfer,-908.68,Housing,Monthly rent payment
+06/10/2025,WOG,-10.11,Transport,Commute or local travel
+06/10/2025,Kyiv Metro,-1.61,Transport,Commute or local travel
+06/10/2025,Lviv Croissants,-13.28,Dining,"Coffee, lunch, or eating out"
+07/10/2025,Silpo,-25.80,Groceries,Food and household shopping
+07/10/2025,Uber,-3.52,Transport,Commute or local travel
+07/10/2025,Puzata Hata,-17.82,Dining,"Coffee, lunch, or eating out"
+08/10/2025,Bolt,-1.50,Transport,Commute or local travel
+08/10/2025,Kyiv Metro,-5.14,Transport,Commute or local travel
+09/10/2025,Dobrobut Clinic,-35.37,Health,Routine health purchase
+09/10/2025,Uber,-10.12,Transport,Commute or local travel
+09/10/2025,Monocafe,-16.99,Dining,"Coffee, lunch, or eating out"
+10/10/2025,Water Utility,-27.72,Utilities,Utility or connectivity bill
+10/10/2025,Novus,-53.99,Groceries,Food and household shopping
+11/10/2025,Lanet Internet,-30.21,Utilities,Utility or connectivity bill
+11/10/2025,ATB,-35.73,Groceries,Food and household shopping
+11/10/2025,Novus,-16.13,Groceries,Food and household shopping
+11/10/2025,ANC Pharmacy,-26.53,Health,Unexpected pharmacy or clinic expense
+12/10/2025,Water Utility,-48.55,Utilities,Utility or connectivity bill
+12/10/2025,Water Utility,-15.64,Utilities,Utility or connectivity bill
+12/10/2025,Aroma Kava,-29.00,Dining,"Coffee, lunch, or eating out"
+13/10/2025,Uklon,-12.94,Transport,Commute or local travel
+17/10/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/10/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/10/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/10/2025,Novus,-32.56,Groceries,Food and household shopping
+17/10/2025,Puzata Hata,-22.89,Dining,"Coffee, lunch, or eating out"
+17/10/2025,Lviv Croissants,-24.29,Dining,"Coffee, lunch, or eating out"
+18/10/2025,Novus,-75.85,Groceries,Food and household shopping
+18/10/2025,Aroma Kava,-16.30,Dining,"Coffee, lunch, or eating out"
+20/10/2025,Kyiv Metro,-3.87,Transport,Commute or local travel
+21/10/2025,Novus,-52.23,Groceries,Food and household shopping
+21/10/2025,Silpo,-15.83,Groceries,Food and household shopping
+21/10/2025,Kyiv Metro,-6.69,Transport,Commute or local travel
+21/10/2025,Aroma Kava,-15.44,Dining,"Coffee, lunch, or eating out"
+22/10/2025,Silpo,-82.88,Groceries,Food and household shopping
+22/10/2025,Rozetka,-18.99,Other,General shopping
+23/10/2025,Dobrobut Clinic,-45.57,Health,Routine health purchase
+24/10/2025,Novus,-73.15,Groceries,Food and household shopping
+24/10/2025,Kyiv Metro,-12.08,Transport,Commute or local travel
+24/10/2025,Booking.com,-182.17,Transport,Intercity or travel-related transport
+26/10/2025,Monocafe,-16.90,Dining,"Coffee, lunch, or eating out"
+27/10/2025,Uber,-2.65,Transport,Commute or local travel
+28/10/2025,Google One,-2.99,Subscriptions,Cloud storage
+28/10/2025,ATB,-20.48,Groceries,Food and household shopping
+28/10/2025,WOG,-5.39,Transport,Commute or local travel
+29/10/2025,Uklon,-13.98,Transport,Commute or local travel
+29/10/2025,Monocafe,-16.82,Dining,"Coffee, lunch, or eating out"
+29/10/2025,Lviv Croissants,-23.66,Dining,"Coffee, lunch, or eating out"
+30/10/2025,WOG,-1.68,Transport,Commute or local travel
+30/10/2025,Uklon,-1.05,Transport,Commute or local travel
+31/10/2025,ATB,-91.54,Groceries,Food and household shopping
+31/10/2025,ATB,-12.42,Groceries,Food and household shopping
+31/10/2025,Bolt,-9.94,Transport,Commute or local travel
+01/11/2025,Nova Systems Payroll,2928.57,Salary,Primary monthly salary
+01/11/2025,Novus,-80.18,Groceries,Food and household shopping
+02/11/2025,Steam,-55.59,Leisure,Entertainment or hobby spending
+03/11/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/11/2025,Google One,-2.99,Subscriptions,Cloud storage
+03/11/2025,ATB,-86.19,Groceries,Food and household shopping
+03/11/2025,Uber,-4.87,Transport,Commute or local travel
+04/11/2025,Silpo,-23.89,Groceries,Food and household shopping
+04/11/2025,Bolt,-6.48,Transport,Commute or local travel
+04/11/2025,Monocafe,-14.55,Dining,"Coffee, lunch, or eating out"
+05/11/2025,Landlord Transfer,-835.91,Housing,Monthly rent payment
+05/11/2025,ATB,-37.30,Groceries,Food and household shopping
+05/11/2025,Uber,-7.49,Transport,Commute or local travel
+05/11/2025,Sushi Master,-20.84,Dining,"Coffee, lunch, or eating out"
+06/11/2025,Landlord Transfer,-782.53,Housing,Monthly rent payment
+06/11/2025,Uber,-1.96,Transport,Commute or local travel
+07/11/2025,Silpo,-71.65,Groceries,Food and household shopping
+07/11/2025,Novus,-21.28,Groceries,Food and household shopping
+07/11/2025,Kyiv Metro,-1.56,Transport,Commute or local travel
+10/11/2025,Yasno Electricity,-63.85,Utilities,Utility or connectivity bill
+10/11/2025,Lanet Internet,-89.93,Utilities,Utility or connectivity bill
+10/11/2025,Uklon,-6.37,Transport,Commute or local travel
+10/11/2025,Bolt,-1.06,Transport,Commute or local travel
+10/11/2025,Epicentr,-91.88,Other,General shopping
+11/11/2025,Lanet Internet,-93.60,Utilities,Utility or connectivity bill
+11/11/2025,ATB,-94.27,Groceries,Food and household shopping
+11/11/2025,Kyiv Metro,-5.31,Transport,Commute or local travel
+11/11/2025,Bolt,-10.12,Transport,Commute or local travel
+11/11/2025,Aroma Kava,-25.10,Dining,"Coffee, lunch, or eating out"
+11/11/2025,Gift Transfer,231.54,Income,One-off incoming transfer
+12/11/2025,Yasno Electricity,-53.78,Utilities,Utility or connectivity bill
+12/11/2025,Kyivstar,-31.31,Utilities,Utility or connectivity bill
+12/11/2025,WOG,-11.20,Transport,Commute or local travel
+12/11/2025,Puzata Hata,-15.47,Dining,"Coffee, lunch, or eating out"
+12/11/2025,Puzata Hata,-6.79,Dining,"Coffee, lunch, or eating out"
+13/11/2025,Uber,-11.60,Transport,Commute or local travel
+15/11/2025,Consulting Transfer,609.85,Freelance,Mid-month freelance payout
+16/11/2025,Dobrobut Clinic,-50.29,Health,Routine health purchase
+16/11/2025,Puzata Hata,-8.24,Dining,"Coffee, lunch, or eating out"
+16/11/2025,Steam,-84.39,Leisure,Entertainment or hobby spending
+17/11/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/11/2025,Spotify,-4.99,Subscriptions,Music subscription
+17/11/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/11/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/11/2025,WOG,-5.02,Transport,Commute or local travel
+19/11/2025,Apteka Dobre,-84.12,Health,Unexpected pharmacy or clinic expense
+21/11/2025,Metro,-53.70,Groceries,Food and household shopping
+21/11/2025,Metro,-17.63,Groceries,Food and household shopping
+21/11/2025,Bolt,-7.28,Transport,Commute or local travel
+21/11/2025,Uber,-13.36,Transport,Commute or local travel
+21/11/2025,Sushi Master,-21.13,Dining,"Coffee, lunch, or eating out"
+22/11/2025,Silpo,-23.49,Groceries,Food and household shopping
+22/11/2025,Steam,-79.84,Leisure,Entertainment or hobby spending
+24/11/2025,Bolt,-10.39,Transport,Commute or local travel
+24/11/2025,Aroma Kava,-20.03,Dining,"Coffee, lunch, or eating out"
+25/11/2025,Metro,-72.79,Groceries,Food and household shopping
+25/11/2025,Silpo,-21.52,Groceries,Food and household shopping
+25/11/2025,Kyiv Metro,-6.65,Transport,Commute or local travel
+25/11/2025,Uklon,-4.34,Transport,Commute or local travel
+28/11/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/11/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/11/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/11/2025,Google One,-2.99,Subscriptions,Cloud storage
+29/11/2025,ATB,-31.58,Groceries,Food and household shopping
+29/11/2025,Multiplex,-22.83,Leisure,Entertainment or hobby spending
+30/11/2025,Lviv Croissants,-19.08,Dining,"Coffee, lunch, or eating out"
+30/11/2025,Multiplex,-57.37,Leisure,Entertainment or hobby spending
+01/12/2025,Acme Corp Payroll,2921.46,Salary,Primary monthly salary
+02/12/2025,ANC Pharmacy,-37.24,Health,Routine health purchase
+03/12/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/12/2025,Spotify,-4.99,Subscriptions,Music subscription
+04/12/2025,Novus,-45.41,Groceries,Food and household shopping
+04/12/2025,Puzata Hata,-13.05,Dining,"Coffee, lunch, or eating out"
+04/12/2025,Epicentr,-24.04,Other,General shopping
+05/12/2025,Landlord Transfer,-843.27,Housing,Monthly rent payment
+05/12/2025,ATB,-57.65,Groceries,Food and household shopping
+05/12/2025,Uklon,-13.71,Transport,Commute or local travel
+05/12/2025,Aroma Kava,-4.14,Dining,"Coffee, lunch, or eating out"
+06/12/2025,Landlord Transfer,-828.77,Housing,Monthly rent payment
+09/12/2025,Dobrobut Clinic,-21.22,Health,Routine health purchase
+10/12/2025,Kyivstar,-52.02,Utilities,Utility or connectivity bill
+10/12/2025,Uber,-10.42,Transport,Commute or local travel
+10/12/2025,Aroma Kava,-7.01,Dining,"Coffee, lunch, or eating out"
+11/12/2025,Kyivstar,-67.23,Utilities,Utility or connectivity bill
+12/12/2025,Water Utility,-84.37,Utilities,Utility or connectivity bill
+15/12/2025,Upwork Client,588.14,Freelance,Mid-month freelance payout
+15/12/2025,Silpo,-24.75,Groceries,Food and household shopping
+15/12/2025,Uber,-3.46,Transport,Commute or local travel
+16/12/2025,Apteka Dobre,-39.83,Health,Routine health purchase
+17/12/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/12/2025,Google One,-2.99,Subscriptions,Cloud storage
+17/12/2025,Bolt,-7.16,Transport,Commute or local travel
+18/12/2025,Rozetka,-43.37,Other,General shopping
+19/12/2025,Metro,-40.45,Groceries,Food and household shopping
+19/12/2025,Novus,-10.00,Groceries,Food and household shopping
+19/12/2025,Bolt,-12.43,Transport,Commute or local travel
+19/12/2025,Steam,-74.77,Leisure,Entertainment or hobby spending
+21/12/2025,Monocafe,-18.52,Dining,"Coffee, lunch, or eating out"
+22/12/2025,Silpo,-75.92,Groceries,Food and household shopping
+23/12/2025,Apteka Dobre,-23.36,Health,Routine health purchase
+24/12/2025,Kyiv Metro,-12.57,Transport,Commute or local travel
+28/12/2025,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/12/2025,Spotify,-4.99,Subscriptions,Music subscription
+28/12/2025,YouTube Premium,-5.99,Subscriptions,Video subscription
+29/12/2025,Kyiv Metro,-12.66,Transport,Commute or local travel
+29/12/2025,Monocafe,-12.18,Dining,"Coffee, lunch, or eating out"
+30/12/2025,Metro,-94.03,Groceries,Food and household shopping
+30/12/2025,Bolt,-11.70,Transport,Commute or local travel
+30/12/2025,Aroma Kava,-20.57,Dining,"Coffee, lunch, or eating out"
+01/01/2026,Nova Systems Payroll,2833.01,Salary,Primary monthly salary
+01/01/2026,Bolt,-9.76,Transport,Commute or local travel
+02/01/2026,Apteka Dobre,-47.62,Health,Routine health purchase
+02/01/2026,Silpo,-68.25,Groceries,Food and household shopping
+02/01/2026,Uber,-1.38,Transport,Commute or local travel
+02/01/2026,Gift Transfer,103.13,Income,One-off incoming transfer
+03/01/2026,Spotify,-4.99,Subscriptions,Music subscription
+03/01/2026,Novus,-71.52,Groceries,Food and household shopping
+03/01/2026,Apteka Dobre,-30.69,Health,Unexpected pharmacy or clinic expense
+05/01/2026,Landlord Transfer,-810.25,Housing,Monthly rent payment
+05/01/2026,Silpo,-65.92,Groceries,Food and household shopping
+05/01/2026,Bolt,-9.74,Transport,Commute or local travel
+05/01/2026,Sushi Master,-9.35,Dining,"Coffee, lunch, or eating out"
+05/01/2026,Puzata Hata,-26.50,Dining,"Coffee, lunch, or eating out"
+06/01/2026,Landlord Transfer,-877.55,Housing,Monthly rent payment
+06/01/2026,ATB,-68.61,Groceries,Food and household shopping
+06/01/2026,Kyiv Metro,-14.40,Transport,Commute or local travel
+06/01/2026,WOG,-6.05,Transport,Commute or local travel
+06/01/2026,Lviv Croissants,-16.29,Dining,"Coffee, lunch, or eating out"
+08/01/2026,ATB,-93.42,Groceries,Food and household shopping
+08/01/2026,Bolt,-13.49,Transport,Commute or local travel
+08/01/2026,Uklon,-8.06,Transport,Commute or local travel
+09/01/2026,Apteka Dobre,-28.03,Health,Routine health purchase
+10/01/2026,Water Utility,-78.91,Utilities,Utility or connectivity bill
+10/01/2026,Lanet Internet,-51.58,Utilities,Utility or connectivity bill
+10/01/2026,ATB,-57.54,Groceries,Food and household shopping
+10/01/2026,ATB,-30.36,Groceries,Food and household shopping
+10/01/2026,Aroma Kava,-7.69,Dining,"Coffee, lunch, or eating out"
+11/01/2026,Lanet Internet,-53.69,Utilities,Utility or connectivity bill
+12/01/2026,Water Utility,-82.16,Utilities,Utility or connectivity bill
+12/01/2026,Kyivstar,-18.37,Utilities,Utility or connectivity bill
+12/01/2026,Silpo,-62.30,Groceries,Food and household shopping
+13/01/2026,Silpo,-54.93,Groceries,Food and household shopping
+13/01/2026,Uber,-13.29,Transport,Commute or local travel
+15/01/2026,Consulting Transfer,481.95,Freelance,Mid-month freelance payout
+15/01/2026,ATB,-89.62,Groceries,Food and household shopping
+15/01/2026,Uklon,-2.71,Transport,Commute or local travel
+16/01/2026,Silpo,-77.01,Groceries,Food and household shopping
+16/01/2026,Uber,-4.50,Transport,Commute or local travel
+17/01/2026,Spotify,-4.99,Subscriptions,Music subscription
+17/01/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/01/2026,Google One,-2.99,Subscriptions,Cloud storage
+17/01/2026,Novus,-65.40,Groceries,Food and household shopping
+17/01/2026,Puzata Hata,-17.19,Dining,"Coffee, lunch, or eating out"
+17/01/2026,Monocafe,-18.87,Dining,"Coffee, lunch, or eating out"
+17/01/2026,Multiplex,-46.40,Leisure,Entertainment or hobby spending
+18/01/2026,Aroma Kava,-17.98,Dining,"Coffee, lunch, or eating out"
+20/01/2026,ATB,-85.03,Groceries,Food and household shopping
+20/01/2026,Kyiv Metro,-2.72,Transport,Commute or local travel
+21/01/2026,Bolt,-11.78,Transport,Commute or local travel
+21/01/2026,Lviv Croissants,-25.04,Dining,"Coffee, lunch, or eating out"
+23/01/2026,Dobrobut Clinic,-18.51,Health,Routine health purchase
+23/01/2026,Silpo,-44.34,Groceries,Food and household shopping
+23/01/2026,Kyiv Metro,-7.51,Transport,Commute or local travel
+23/01/2026,Puzata Hata,-15.78,Dining,"Coffee, lunch, or eating out"
+23/01/2026,Monocafe,-10.03,Dining,"Coffee, lunch, or eating out"
+27/01/2026,Metro,-21.92,Groceries,Food and household shopping
+27/01/2026,ATB,-25.85,Groceries,Food and household shopping
+27/01/2026,Kyiv Metro,-1.73,Transport,Commute or local travel
+28/01/2026,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+28/01/2026,Spotify,-4.99,Subscriptions,Music subscription
+28/01/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/01/2026,Google One,-2.99,Subscriptions,Cloud storage
+28/01/2026,Uber,-13.26,Transport,Commute or local travel
+28/01/2026,Aroma Kava,-15.28,Dining,"Coffee, lunch, or eating out"
+28/01/2026,Apteka Dobre,-110.52,Health,Unexpected pharmacy or clinic expense
+30/01/2026,ATB,-68.07,Groceries,Food and household shopping
+30/01/2026,WOG,-2.35,Transport,Commute or local travel
+30/01/2026,WOG,-2.54,Transport,Commute or local travel
+01/02/2026,Acme Corp Payroll,3228.34,Salary,Primary monthly salary
+01/02/2026,Metro,-27.84,Groceries,Food and household shopping
+01/02/2026,Lviv Croissants,-34.07,Dining,"Coffee, lunch, or eating out"
+02/02/2026,Dobrobut Clinic,-33.50,Health,Routine health purchase
+03/02/2026,Spotify,-4.99,Subscriptions,Music subscription
+03/02/2026,Google One,-2.99,Subscriptions,Cloud storage
+04/02/2026,WOG,-6.85,Transport,Commute or local travel
+04/02/2026,Kyiv Metro,-6.12,Transport,Commute or local travel
+04/02/2026,Puzata Hata,-7.60,Dining,"Coffee, lunch, or eating out"
+04/02/2026,Dobrobut Clinic,-168.94,Health,Unexpected pharmacy or clinic expense
+05/02/2026,Landlord Transfer,-879.09,Housing,Monthly rent payment
+05/02/2026,Bolt,-8.41,Transport,Commute or local travel
+05/02/2026,Puzata Hata,-10.30,Dining,"Coffee, lunch, or eating out"
+06/02/2026,Landlord Transfer,-787.21,Housing,Monthly rent payment
+07/02/2026,Novus,-66.72,Groceries,Food and household shopping
+07/02/2026,Aroma Kava,-34.29,Dining,"Coffee, lunch, or eating out"
+09/02/2026,WOG,-11.48,Transport,Commute or local travel
+09/02/2026,Aroma Kava,-12.55,Dining,"Coffee, lunch, or eating out"
+10/02/2026,Water Utility,-28.93,Utilities,Utility or connectivity bill
+10/02/2026,Lanet Internet,-24.92,Utilities,Utility or connectivity bill
+10/02/2026,Metro,-46.39,Groceries,Food and household shopping
+10/02/2026,Bolt,-3.42,Transport,Commute or local travel
+10/02/2026,Kyiv Metro,-3.47,Transport,Commute or local travel
+11/02/2026,Yasno Electricity,-17.76,Utilities,Utility or connectivity bill
+11/02/2026,Rozetka,-63.62,Other,General shopping
+12/02/2026,Kyivstar,-22.97,Utilities,Utility or connectivity bill
+13/02/2026,Silpo,-18.72,Groceries,Food and household shopping
+13/02/2026,Uber,-12.50,Transport,Commute or local travel
+13/02/2026,Sushi Master,-17.07,Dining,"Coffee, lunch, or eating out"
+14/02/2026,Silpo,-19.63,Groceries,Food and household shopping
+14/02/2026,Sushi Master,-22.37,Dining,"Coffee, lunch, or eating out"
+14/02/2026,Multiplex,-78.32,Leisure,Entertainment or hobby spending
+16/02/2026,Uber,-4.73,Transport,Commute or local travel
+17/02/2026,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+17/02/2026,Spotify,-4.99,Subscriptions,Music subscription
+17/02/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+17/02/2026,Google One,-2.99,Subscriptions,Cloud storage
+17/02/2026,Novus,-69.38,Groceries,Food and household shopping
+17/02/2026,Novus,-29.24,Groceries,Food and household shopping
+17/02/2026,Uklon,-13.36,Transport,Commute or local travel
+17/02/2026,Uber,-13.59,Transport,Commute or local travel
+19/02/2026,Kyiv Metro,-5.70,Transport,Commute or local travel
+19/02/2026,Aroma Kava,-13.35,Dining,"Coffee, lunch, or eating out"
+20/02/2026,ATB,-55.93,Groceries,Food and household shopping
+20/02/2026,WOG,-6.64,Transport,Commute or local travel
+22/02/2026,Novus,-88.17,Groceries,Food and household shopping
+24/02/2026,ATB,-92.08,Groceries,Food and household shopping
+24/02/2026,Silpo,-20.83,Groceries,Food and household shopping
+24/02/2026,Lviv Croissants,-5.65,Dining,"Coffee, lunch, or eating out"
+24/02/2026,Lviv Croissants,-4.84,Dining,"Coffee, lunch, or eating out"
+24/02/2026,Ukrzaliznytsia,-117.18,Transport,Intercity or travel-related transport
+24/02/2026,Gift Transfer,214.52,Income,One-off incoming transfer
+25/02/2026,Uklon,-8.07,Transport,Commute or local travel
+25/02/2026,Uklon,-7.29,Transport,Commute or local travel
+25/02/2026,Ukrzaliznytsia,-60.03,Transport,Intercity or travel-related transport
+26/02/2026,Gift Transfer,214.86,Income,One-off incoming transfer
+27/02/2026,Novus,-60.67,Groceries,Food and household shopping
+28/02/2026,Spotify,-4.99,Subscriptions,Music subscription
+28/02/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/02/2026,Google One,-2.99,Subscriptions,Cloud storage
+28/02/2026,Silpo,-75.44,Groceries,Food and household shopping
+28/02/2026,Metro,-35.76,Groceries,Food and household shopping
+28/02/2026,Sushi Master,-18.96,Dining,"Coffee, lunch, or eating out"
+28/02/2026,Concert UA,-70.05,Leisure,Entertainment or hobby spending
+01/03/2026,Nova Systems Payroll,2924.49,Salary,Primary monthly salary
+01/03/2026,Silpo,-34.32,Groceries,Food and household shopping
+01/03/2026,Dobrobut Clinic,-66.72,Health,Unexpected pharmacy or clinic expense
+02/03/2026,Apteka Dobre,-47.24,Health,Routine health purchase
+02/03/2026,Novus,-41.76,Groceries,Food and household shopping
+03/03/2026,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/03/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+03/03/2026,Silpo,-77.68,Groceries,Food and household shopping
+03/03/2026,Uber,-8.87,Transport,Commute or local travel
+03/03/2026,Monocafe,-14.58,Dining,"Coffee, lunch, or eating out"
+03/03/2026,Puzata Hata,-26.82,Dining,"Coffee, lunch, or eating out"
+04/03/2026,Uklon,-9.76,Transport,Commute or local travel
+05/03/2026,Landlord Transfer,-785.60,Housing,Monthly rent payment
+05/03/2026,Bolt,-9.15,Transport,Commute or local travel
+05/03/2026,ANC Pharmacy,-143.78,Health,Unexpected pharmacy or clinic expense
+06/03/2026,Landlord Transfer,-915.65,Housing,Monthly rent payment
+07/03/2026,Novus,-30.43,Groceries,Food and household shopping
+07/03/2026,Sushi Master,-8.28,Dining,"Coffee, lunch, or eating out"
+07/03/2026,Rozetka Games,-44.97,Leisure,Entertainment or hobby spending
+09/03/2026,Dobrobut Clinic,-33.13,Health,Routine health purchase
+10/03/2026,Water Utility,-43.02,Utilities,Utility or connectivity bill
+10/03/2026,Silpo,-38.24,Groceries,Food and household shopping
+10/03/2026,Bolt,-10.98,Transport,Commute or local travel
+11/03/2026,Kyivstar,-30.51,Utilities,Utility or connectivity bill
+12/03/2026,Lanet Internet,-21.06,Utilities,Utility or connectivity bill
+12/03/2026,Metro,-91.89,Groceries,Food and household shopping
+12/03/2026,Lviv Croissants,-10.93,Dining,"Coffee, lunch, or eating out"
+13/03/2026,ATB,-54.19,Groceries,Food and household shopping
+13/03/2026,Silpo,-18.89,Groceries,Food and household shopping
+13/03/2026,Concert UA,-70.45,Leisure,Entertainment or hobby spending
+15/03/2026,Freelance Design Studio,280.95,Freelance,Mid-month freelance payout
+16/03/2026,ANC Pharmacy,-51.36,Health,Routine health purchase
+17/03/2026,Spotify,-4.99,Subscriptions,Music subscription
+17/03/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+18/03/2026,WOG,-3.60,Transport,Commute or local travel
+19/03/2026,Uklon,-2.91,Transport,Commute or local travel
+19/03/2026,Lviv Croissants,-13.16,Dining,"Coffee, lunch, or eating out"
+20/03/2026,Silpo,-62.54,Groceries,Food and household shopping
+20/03/2026,WOG,-6.61,Transport,Commute or local travel
+22/03/2026,Concert UA,-46.93,Leisure,Entertainment or hobby spending
+23/03/2026,Bolt,-8.42,Transport,Commute or local travel
+24/03/2026,Silpo,-89.24,Groceries,Food and household shopping
+24/03/2026,Comfy,-75.66,Other,General shopping
+25/03/2026,Kyiv Metro,-9.98,Transport,Commute or local travel
+25/03/2026,Monocafe,-16.79,Dining,"Coffee, lunch, or eating out"
+27/03/2026,Novus,-18.59,Groceries,Food and household shopping
+27/03/2026,Rozetka Games,-59.06,Leisure,Entertainment or hobby spending
+28/03/2026,Spotify,-4.99,Subscriptions,Music subscription
+28/03/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
+28/03/2026,Google One,-2.99,Subscriptions,Cloud storage
+28/03/2026,Novus,-81.14,Groceries,Food and household shopping
+28/03/2026,Puzata Hata,-37.77,Dining,"Coffee, lunch, or eating out"
+30/03/2026,Bolt,-3.05,Transport,Commute or local travel
+30/03/2026,Lviv Croissants,-15.61,Dining,"Coffee, lunch, or eating out"
+31/03/2026,Silpo,-33.69,Groceries,Food and household shopping
+31/03/2026,Bolt,-11.37,Transport,Commute or local travel
+31/03/2026,WOG,-1.28,Transport,Commute or local travel
+31/03/2026,EVA,-49.48,Other,General shopping
+01/04/2026,Acme Corp Payroll,2883.36,Salary,Primary monthly salary
+01/04/2026,Uklon,-11.59,Transport,Commute or local travel
+02/04/2026,ANC Pharmacy,-21.83,Health,Routine health purchase
+03/04/2026,Netflix,-9.99,Subscriptions,Monthly streaming subscription
+03/04/2026,Spotify,-4.99,Subscriptions,Music subscription
+03/04/2026,YouTube Premium,-5.99,Subscriptions,Video subscription
