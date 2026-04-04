@@ -54,6 +54,11 @@ def get_user_forecast_model(user) -> UserForecastModel:
 
 def serialize_user_forecast_model(user) -> dict:
     state = get_user_forecast_model(user)
+    if state.status == UserForecastModel.Status.FAILED and _has_expense_history(user):
+        state.status = UserForecastModel.Status.PENDING
+        state.training_started_at = None
+        state.save(update_fields=["status", "training_started_at", "updated_at"])
+
     return {
         "status": state.status,
         "algorithm": state.algorithm,

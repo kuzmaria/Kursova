@@ -260,6 +260,14 @@ function formatPercent(value: number | null | undefined) {
   return `${value.toFixed(1)}%`;
 }
 
+function formatNumber(value: number | null | undefined, digits: number = 2) {
+  if (typeof value !== "number" || Number.isNaN(value)) {
+    return "n/a";
+  }
+
+  return value.toFixed(digits);
+}
+
 function getEvaluationHint(evaluationMetrics: EvaluationMetrics | null | undefined) {
   if (!evaluationMetrics) {
     return "Model metrics will appear after training finishes.";
@@ -270,6 +278,26 @@ function getEvaluationHint(evaluationMetrics: EvaluationMetrics | null | undefin
   }
 
   return `80/20 holdout split: train ${evaluationMetrics.train_days ?? 0} days, test ${evaluationMetrics.test_days ?? 0} days, WAPE ${formatPercent((evaluationMetrics.wape ?? 0) * 100)}.`;
+}
+
+function getModelStatusHint(forecastModelState: OverviewResponse["model_state"] | null) {
+  if (!forecastModelState) {
+    return "";
+  }
+
+  if (forecastModelState.is_training) {
+    return "Personal ML model is retraining in the background after new data import. Forecast stays locked until training finishes.";
+  }
+
+  if (forecastModelState.status === "ready") {
+    return `Personal ML model is ready (${forecastModelState.algorithm}).`;
+  }
+
+  if (forecastModelState.status === "pending") {
+    return "Personal ML model is queued for retraining and will rebuild on the next forecast request.";
+  }
+
+  return "Your personal ML model will initialize and train on the first forecast request.";
 }
 
 function getRawAmount(transaction: Transaction) {
@@ -1139,13 +1167,7 @@ export default function App() {
             {forecastModelState ? (
               <div className="validation-list">
                 <span>
-                  {forecastModelState.is_training
-                    ? "Personal ML model is retraining in the background after new data import. Forecast stays locked until training finishes."
-                    : forecastModelState.status === "ready"
-                      ? `Personal ML model is ready (${forecastModelState.algorithm}).`
-                      : forecastModelState.status === "failed"
-                        ? "The last ML training run failed. The next forecast request will rebuild the personal model."
-                        : "Your personal ML model will initialize and train on the first forecast request."}
+                  {getModelStatusHint(forecastModelState)}
                 </span>
               </div>
             ) : null}
@@ -1200,6 +1222,37 @@ export default function App() {
                   icon={ShieldCheck}
                 />
                 <StatCard
+                  label="Holdout MAE"
+                  value={
+                    forecastEvaluationMetrics?.status === "ok"
+                      ? formatCurrency(forecastEvaluationMetrics.mae)
+                      : "n/a"
+                  }
+                  hint="Average absolute error on the test split."
+                  icon={TrendingUp}
+                />
+                <StatCard
+                  label="Holdout WAPE"
+                  value={
+                    forecastEvaluationMetrics?.status === "ok"
+                      ? formatPercent((forecastEvaluationMetrics.wape ?? 0) * 100)
+                      : "n/a"
+                  }
+                  hint="Weighted absolute percentage error on the test split."
+                  icon={ShieldCheck}
+                  tone="warm"
+                />
+                <StatCard
+                  label="Train/Test Split"
+                  value={
+                    forecastEvaluationMetrics?.status === "ok"
+                      ? `${forecastEvaluationMetrics.train_days ?? 0}/${forecastEvaluationMetrics.test_days ?? 0} days`
+                      : "n/a"
+                  }
+                  hint="Chronological 80/20 holdout evaluation."
+                  icon={Radar}
+                />
+                <StatCard
                   label="Projected history total"
                   value={formatCurrency(forecast.metrics.projected_total_from_history)}
                   hint="Expected spend if recent behavior holds."
@@ -1220,6 +1273,12 @@ export default function App() {
                         Holdout MAE {formatCurrency(forecastEvaluationMetrics.mae)}, RMSE{" "}
                         {formatCurrency(forecastEvaluationMetrics.rmse)}, WAPE{" "}
                         {formatPercent((forecastEvaluationMetrics.wape ?? 0) * 100)}.
+                      </span>
+                    ) : null}
+                    {forecastEvaluationMetrics.status === "ok" ? (
+                      <span>
+                        Holdout MSE {formatNumber(forecastEvaluationMetrics.mse)} with sample size{" "}
+                        {forecastEvaluationMetrics.sample_days ?? 0} days.
                       </span>
                     ) : null}
                     {forecastEvaluationMetrics.status === "ok" ? (
