@@ -1,7 +1,6 @@
 from django.urls import path
 
 from .views import (
-    AdvisorView,
     ForecastView,
     LoginView,
     LogoutView,
@@ -28,5 +27,4 @@ urlpatterns = [
     path("transactions/monobank/accounts/", MonobankAccountListView.as_view(), name="transactions-monobank-accounts"),
     path("transactions/sync-bank/", SyncBankView.as_view(), name="transactions-sync-bank"),
     path("forecast/", ForecastView.as_view(), name="forecast"),
-    path("advisor/", AdvisorView.as_view(), name="advisor"),
 ]

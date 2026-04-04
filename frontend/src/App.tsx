@@ -2,7 +2,6 @@ import { FormEvent, useEffect, useRef, useState, type SetStateAction } from "rea
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
-  Bot,
   BrainCircuit,
   CalendarDays,
   ChevronLeft,
@@ -16,7 +15,6 @@ import {
   Radar,
   ReceiptText,
   Search,
-  SendHorizontal,
   ShieldCheck,
   Sparkles,
   Trash2,
@@ -43,10 +41,10 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { ApiUser, EvaluationMetrics, Forecast, MonobankAccount, OverviewResponse, Transaction, api } from "./api";
 
-type DashboardSection = "overview" | "data-sources" | "forecast" | "advisor" | "insights" | "activity";
-type ChatMessage = { id: string; role: "user" | "assistant"; content: string };
+type DashboardSection = "overview" | "data-sources" | "forecast" | "insights" | "activity";
 
 const DEFAULT_PAGE_SIZE = 20;
+const MODEL_TRAINING_ESTIMATE_SECONDS = 30;
 
 const emptyRegister = {
   username: "",
@@ -189,13 +187,6 @@ const NAV_ITEMS: Array<{
     description: "Generate category plans and daily caps."
   },
   {
-    id: "advisor",
-    label: "Advisor",
-    path: "/advisor",
-    icon: Bot,
-    description: "Ask follow-up questions against the latest forecast."
-  },
-  {
     id: "insights",
     label: "Insights Lab",
     path: "/insights",
@@ -268,6 +259,13 @@ function formatNumber(value: number | null | undefined, digits: number = 2) {
   return value.toFixed(digits);
 }
 
+function formatDuration(seconds: number) {
+  const safeSeconds = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(safeSeconds / 60);
+  const remainder = safeSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+}
+
 function getEvaluationHint(evaluationMetrics: EvaluationMetrics | null | undefined) {
   if (!evaluationMetrics) {
     return "Model metrics will appear after training finishes.";
@@ -277,27 +275,81 @@ function getEvaluationHint(evaluationMetrics: EvaluationMetrics | null | undefin
     return `Need at least ${evaluationMetrics.minimum_days_required ?? 0} daily observations for an 80/20 holdout evaluation.`;
   }
 
-  return `80/20 holdout split: train ${evaluationMetrics.train_days ?? 0} days, test ${evaluationMetrics.test_days ?? 0} days, WAPE ${formatPercent((evaluationMetrics.wape ?? 0) * 100)}.`;
+  return "Root mean squared error on the test split.";
+}
+
+function getPercentageAggregationLabel(evaluationMetrics: EvaluationMetrics | null | undefined) {
+  if (evaluationMetrics?.percentage_aggregation === "iso_week_sum") {
+    return "weekly";
+  }
+
+  if (evaluationMetrics?.percentage_aggregation === "calendar_month_sum") {
+    return "monthly";
+  }
+
+  return "aggregated";
 }
 
 function getModelStatusHint(forecastModelState: OverviewResponse["model_state"] | null) {
   if (!forecastModelState) {
     return "";
   }
+  const periodLabel = forecastModelState.planning_period === "month" ? "month" : "week";
 
   if (forecastModelState.is_training) {
-    return "Personal ML model is retraining in the background after new data import. Forecast stays locked until training finishes.";
+    return `Personal ${periodLabel} ML model is retraining in the background after new data import. Forecast stays locked until training finishes.`;
   }
 
   if (forecastModelState.status === "ready") {
-    return `Personal ML model is ready (${forecastModelState.algorithm}).`;
+    return `Personal ${periodLabel} ML model is ready (${forecastModelState.algorithm}).`;
   }
 
   if (forecastModelState.status === "pending") {
-    return "Personal ML model is queued for retraining and will rebuild on the next forecast request.";
+    return `Personal ${periodLabel} ML model is queued for retraining and will rebuild on the next forecast request.`;
   }
 
-  return "Your personal ML model will initialize and train on the first forecast request.";
+  return `Your personal ${periodLabel} ML model will initialize and train on the first forecast request.`;
+}
+
+function getModelEtaHint(
+  forecastModelState: OverviewResponse["model_state"] | null,
+  currentTimeMs: number
+) {
+  if (!forecastModelState || (!forecastModelState.is_training && forecastModelState.status !== "pending")) {
+    return "";
+  }
+
+  if (!forecastModelState.training_started_at) {
+    return `Approximate training time: about ${formatDuration(MODEL_TRAINING_ESTIMATE_SECONDS)}.`;
+  }
+
+  const startedAtMs = new Date(forecastModelState.training_started_at).getTime();
+  if (Number.isNaN(startedAtMs)) {
+    return `Approximate training time: about ${formatDuration(MODEL_TRAINING_ESTIMATE_SECONDS)}.`;
+  }
+
+  const elapsedSeconds = Math.floor((currentTimeMs - startedAtMs) / 1000);
+  const remainingSeconds = Math.max(0, MODEL_TRAINING_ESTIMATE_SECONDS - elapsedSeconds);
+  return `Approximate time remaining: ${formatDuration(remainingSeconds)}.`;
+}
+
+function getWorkspaceForecastStatus(
+  forecastModelState: OverviewResponse["model_state"] | null,
+  forecast: Forecast | null
+) {
+  if (forecastModelState?.is_training) {
+    return "Training";
+  }
+
+  if (forecastModelState?.status === "pending") {
+    return "Pending";
+  }
+
+  if (forecastModelState?.status === "ready") {
+    return forecast ? "Ready" : "Model Ready";
+  }
+
+  return forecast ? "Ready" : "Not Started";
 }
 
 function getRawAmount(transaction: Transaction) {
@@ -480,8 +532,6 @@ export default function App() {
   });
   const [insightFilters, setInsightFilters] = useState(defaultInsightFilters);
   const [forecast, setForecast] = useState<Forecast | null>(null);
-  const [advisorQuestion, setAdvisorQuestion] = useState("How can I cut spending this week?");
-  const [advisorMessages, setAdvisorMessages] = useState<ChatMessage[]>([]);
   const [bankForm, setBankForm] = useState(defaultBankForm);
   const [monobankAccounts, setMonobankAccounts] = useState<MonobankAccount[]>([]);
   const [loadingMonobankAccounts, setLoadingMonobankAccounts] = useState(false);
@@ -491,6 +541,7 @@ export default function App() {
   const [message, setMessage] = useState("Upload spending history, connect a bank, and generate a forecast.");
   const [error, setError] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [countdownNow, setCountdownNow] = useState(() => Date.now());
   const authMode = location.pathname === "/register" ? "register" : "login";
   const isAuthRoute = location.pathname === "/login" || location.pathname === "/register" || location.pathname === "/";
   const isKnownSectionRoute = NAV_ITEMS.some((item) => item.path === location.pathname);
@@ -515,6 +566,30 @@ export default function App() {
     setUser(response.user);
     setTransactionCount(response.transaction_count);
     setForecast(response.latest_forecast);
+  }
+
+  async function refreshOverview(activeToken: string, options?: { silent?: boolean }) {
+    const silent = options?.silent ?? false;
+
+    if (!silent) {
+      setLoading(true);
+      setError("");
+    }
+
+    try {
+      const overviewResponse = await api.overview(activeToken);
+      applyOverviewResponse(overviewResponse);
+    } catch (requestError) {
+      if (!silent) {
+        setError((requestError as Error).message);
+      }
+      localStorage.removeItem("budget-token");
+      setToken(null);
+    } finally {
+      if (!silent) {
+        setLoading(false);
+      }
+    }
   }
 
   function syncActivityPage(filters: typeof defaultActivityFilters, nextPage: number) {
@@ -655,15 +730,20 @@ export default function App() {
 
   async function loadDashboard(
     activeToken: string,
-    options?: { activityFilters?: typeof defaultActivityFilters; bootstrap?: boolean }
+    options?: { activityFilters?: typeof defaultActivityFilters; bootstrap?: boolean; silent?: boolean }
   ) {
     const shouldBootstrap = options?.bootstrap ?? true;
+    const silent = options?.silent ?? false;
 
-    setLoading(true);
-    if (shouldBootstrap) {
+    if (!silent) {
+      setLoading(true);
+    }
+    if (shouldBootstrap && !silent) {
       setBootstrapping(true);
     }
-    setError("");
+    if (!silent) {
+      setError("");
+    }
     try {
       const dashboardFilters =
         options?.activityFilters ?? (location.pathname === "/activity" ? activityFilters : defaultActivityFilters);
@@ -677,12 +757,16 @@ export default function App() {
       applyActivityResponse(txns, options?.activityFilters);
       setInsightTransactions(insightTxns.results);
     } catch (requestError) {
-      setError((requestError as Error).message);
+      if (!silent) {
+        setError((requestError as Error).message);
+      }
       localStorage.removeItem("budget-token");
       setToken(null);
     } finally {
-      setLoading(false);
-      if (shouldBootstrap) {
+      if (!silent) {
+        setLoading(false);
+      }
+      if (shouldBootstrap && !silent) {
         setBootstrapping(false);
       }
     }
@@ -831,6 +915,10 @@ export default function App() {
     if (!token) {
       return;
     }
+    if (forecastModelState?.is_training || forecastModelState?.status === "pending") {
+      setError("Personal ML model is still updating. Generate forecast will unlock when training finishes.");
+      return;
+    }
     setLoading(true);
     setError("");
     try {
@@ -840,47 +928,8 @@ export default function App() {
       };
       const result = await api.createForecast(payload, token);
       setForecast(result);
-      setAdvisorMessages([]);
       setMessage("Forecast generated from your historical spending habits.");
       navigate("/forecast");
-    } catch (requestError) {
-      setError((requestError as Error).message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleAdvisor(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!token) {
-      return;
-    }
-    setLoading(true);
-    setError("");
-    const question = advisorQuestion.trim();
-    if (!question) {
-      setError("Enter a question for the advisor.");
-      setLoading(false);
-      return;
-    }
-    try {
-      const result = await api.askAdvisor(
-        {
-          question,
-          forecast_id: forecast?.id ?? "",
-          remaining_balance: forecastForm.remaining_balance || "0",
-          planning_period: forecastForm.planning_period
-        },
-        token
-      );
-      setAdvisorMessages((current) => [
-        ...current,
-        { id: `user-${Date.now()}`, role: "user", content: question },
-        { id: `assistant-${Date.now() + 1}`, role: "assistant", content: result.answer }
-      ]);
-      setAdvisorQuestion("");
-      setMessage("Advisor response updated.");
-      navigate("/advisor");
     } catch (requestError) {
       setError((requestError as Error).message);
     } finally {
@@ -917,7 +966,9 @@ export default function App() {
   const sourceBreakdown = overview?.source_breakdown ?? [];
   const spendTrend = overview?.spend_trend ?? [];
   const insightNotes = overview?.insight_notes ?? ["Import transaction history to unlock spend patterns and planning diagnostics."];
-  const forecastModelState = overview?.model_state ?? null;
+  const activePlanningPeriod = forecastForm.planning_period || forecast?.planning_period || "week";
+  const forecastModelStates = overview?.model_states ?? {};
+  const forecastModelState = forecastModelStates[activePlanningPeriod] ?? overview?.model_state ?? null;
   const forecastEvaluationMetrics = forecast?.metrics.evaluation_metrics ?? undefined;
   const activeNavItem = NAV_ITEMS.find((item) => item.id === activeSection) ?? NAV_ITEMS[0];
   const overviewEvaluationMetrics = overview?.metrics.evaluation_metrics ?? forecastEvaluationMetrics ?? null;
@@ -929,6 +980,32 @@ export default function App() {
   const filteredInsightTrend = buildSpendTrend(filteredInsightTransactions);
   const availableSources = [...new Set(insightTransactions.map((transaction) => transaction.source))].sort();
   const availableCategories = [...new Set(insightTransactions.map((transaction) => transaction.category).filter(Boolean))].sort();
+  const isModelUpdating = Boolean(forecastModelState?.is_training || forecastModelState?.status === "pending");
+
+  useEffect(() => {
+    if (!token || !isModelUpdating) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      void refreshOverview(token, { silent: true });
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [token, isModelUpdating]);
+
+  useEffect(() => {
+    if (!isModelUpdating) {
+      return;
+    }
+
+    setCountdownNow(Date.now());
+    const intervalId = window.setInterval(() => {
+      setCountdownNow(Date.now());
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isModelUpdating]);
 
   function renderSection() {
     if (activeSection === "overview") {
@@ -962,13 +1039,15 @@ export default function App() {
               icon={CalendarDays}
             />
             <StatCard
-              label="Model WAPE"
+              label="Model MAPE"
               value={
                 overviewEvaluationMetrics?.status === "ok"
-                  ? formatPercent((overviewEvaluationMetrics.wape ?? 0) * 100)
+                  ? typeof overviewEvaluationMetrics.mape === "number"
+                    ? formatPercent(overviewEvaluationMetrics.mape * 100)
+                    : "n/a"
                   : "n/a"
               }
-              hint={getEvaluationHint(overviewEvaluationMetrics)}
+              hint={`${getPercentageAggregationLabel(overviewEvaluationMetrics)} MAPE on holdout totals.`}
               icon={ShieldCheck}
             />
             <StatCard
@@ -1193,9 +1272,9 @@ export default function App() {
                 </select>
               </label>
               <div className="panel-actions">
-                <button className="button button--primary" disabled={loading} type="submit">
+                <button className="button button--primary" disabled={loading || isModelUpdating} type="submit">
                   <Sparkles size={16} />
-                  Generate forecast
+                  {isModelUpdating ? "Training..." : "Generate forecast"}
                 </button>
               </div>
             </form>
@@ -1232,13 +1311,15 @@ export default function App() {
                   icon={TrendingUp}
                 />
                 <StatCard
-                  label="Holdout WAPE"
+                  label="Holdout MAPE"
                   value={
                     forecastEvaluationMetrics?.status === "ok"
-                      ? formatPercent((forecastEvaluationMetrics.wape ?? 0) * 100)
+                      ? typeof forecastEvaluationMetrics.mape === "number"
+                        ? formatPercent(forecastEvaluationMetrics.mape * 100)
+                        : "n/a"
                       : "n/a"
                   }
-                  hint="Weighted absolute percentage error on the test split."
+                  hint={`${getPercentageAggregationLabel(forecastEvaluationMetrics)} MAPE on holdout totals.`}
                   icon={ShieldCheck}
                   tone="warm"
                 />
@@ -1271,8 +1352,11 @@ export default function App() {
                     {forecastEvaluationMetrics.status === "ok" ? (
                       <span>
                         Holdout MAE {formatCurrency(forecastEvaluationMetrics.mae)}, RMSE{" "}
-                        {formatCurrency(forecastEvaluationMetrics.rmse)}, WAPE{" "}
-                        {formatPercent((forecastEvaluationMetrics.wape ?? 0) * 100)}.
+                        {formatCurrency(forecastEvaluationMetrics.rmse)}, {getPercentageAggregationLabel(forecastEvaluationMetrics)} MAPE{" "}
+                        {typeof forecastEvaluationMetrics.mape === "number"
+                          ? formatPercent(forecastEvaluationMetrics.mape * 100)
+                          : "n/a"}
+                        .
                       </span>
                     ) : null}
                     {forecastEvaluationMetrics.status === "ok" ? (
@@ -1325,45 +1409,6 @@ export default function App() {
             </section>
           )}
         </div>
-      );
-    }
-
-    if (activeSection === "advisor") {
-      return (
-        <section className="glass-panel answer-panel answer-panel--full">
-            <SectionHeader
-              title="Advice stream"
-              caption="Chat against the current forecast context."
-            />
-          <div className="hero-tags">
-            <span>{forecast ? `Forecast #${forecast.id}` : "No forecast context yet"}</span>
-            <span>{forecastForm.remaining_balance ? `Balance ${forecastForm.remaining_balance}` : "Balance not set"}</span>
-            <span>{forecastForm.planning_period === "week" ? "Until week end" : "Until month end"}</span>
-          </div>
-            <div className="chat-thread">
-              {advisorMessages.length > 0 ? (
-                advisorMessages.map((messageItem) => (
-                  <div className={`chat-message chat-message--${messageItem.role}`} key={messageItem.id}>
-                    <div className="chat-message__role">{messageItem.role === "user" ? "You" : "Advisor"}</div>
-                    <div className="chat-message__bubble">{messageItem.content}</div>
-                  </div>
-                ))
-              ) : (
-                <div className="overview-empty">No messages yet. Ask the advisor how to reduce spend or rebalance categories.</div>
-              )}
-            </div>
-            <form className="chat-composer" onSubmit={handleAdvisor}>
-              <input
-                placeholder="Ask about cuts, risks, buffers, or category pacing"
-                value={advisorQuestion}
-                onChange={(event) => setAdvisorQuestion(event.target.value)}
-              />
-              <button className="button button--secondary" disabled={loading} type="submit">
-                <SendHorizontal size={16} />
-                Send
-              </button>
-            </form>
-        </section>
       );
     }
 
@@ -1736,14 +1781,14 @@ export default function App() {
               <div className="section-badge">Modernized flow</div>
               <h1>Plan spending without fighting the interface.</h1>
               <p>
-                Sign in once, import your history, and move straight into forecast and advisory screens built around
+                Sign in once, import your history, and move straight into forecast and analysis screens built around
                 the same planning workflow.
               </p>
             </div>
 
             <div className="auth-metric-strip">
               <div className="auth-metric">
-                <strong>6</strong>
+                <strong>5</strong>
                 <span>Dedicated screens</span>
               </div>
               <div className="auth-metric">
@@ -1784,7 +1829,7 @@ export default function App() {
               <strong>{authMode === "register" ? "Start clean" : "Pick up where you left off"}</strong>
               <span>
                 {authMode === "register"
-                  ? "Create an account to unlock uploads, bank sync, forecast generation, and the advisor flow."
+                  ? "Create an account to unlock uploads, bank sync, forecast generation, and insights."
                   : "Log in to reopen your latest spend history, forecast context, and planning notes."}
               </span>
             </div>
@@ -1913,7 +1958,7 @@ export default function App() {
                   </div>
                   <div className="auth-flow__item">
                     <strong>3</strong>
-                    <span>Generate forecasts and ask the advisor</span>
+                    <span>Generate forecasts and review insights</span>
                   </div>
                 </div>
               </motion.div>
@@ -2009,8 +2054,15 @@ export default function App() {
               <strong>{forecast ? `${forecast.horizon_days} days` : "Not set"}</strong>
             </div>
             <div className="workspace-summary__item">
-              <span>Forecast status</span>
-              <strong>{forecast ? "Ready" : "Pending"}</strong>
+              <span>Model status</span>
+              <div className="workspace-summary__value">
+                <strong>{getWorkspaceForecastStatus(forecastModelState, forecast)}</strong>
+                {isModelUpdating ? (
+                  <span className="workspace-summary__meta">
+                    {getModelEtaHint(forecastModelState, countdownNow)}
+                  </span>
+                ) : null}
+              </div>
             </div>
           </div>
         </header>
