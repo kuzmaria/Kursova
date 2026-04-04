@@ -1,0 +1,15 @@
+date,merchant,amount,category,notes
+05/03/2026,Landlord,-12000.00,Housing,Rent payment
+06/03/2026,Silpo,-684.20,Groceries,Weekly groceries
+07/03/2026,WOG,-1400.00,Transport,Fuel
+09/03/2026,Netflix,-9.99,Subscriptions,Monthly subscription
+10/03/2026,Electric Utility,-1650.00,Utilities,Electricity bill
+12/03/2026,ATB,-318.40,Groceries,Household supplies
+14/03/2026,Uber,-121.00,Transport,Evening ride
+16/03/2026,Monocafe,-265.00,Dining,Lunch meeting
+18/03/2026,Pharmacy Dobre,-221.50,Health,Medication
+20/03/2026,Silpo,-455.10,Groceries,Groceries before weekend
+23/03/2026,Cinema Planeta,-340.00,Leisure,Movie tickets
+26/03/2026,Spotify,-4.99,Subscriptions,Music subscription
+28/03/2026,Metro,-792.80,Groceries,Bulk grocery run
+30/03/2026,Water Utility,-590.00,Utilities,Water bill
