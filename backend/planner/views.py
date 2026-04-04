@@ -10,12 +10,12 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .llm_service import generate_advisor_reply
 from .ml_service import (
     ForecastModelError,
     load_or_train_projection,
     mark_user_model_for_retraining,
     serialize_user_forecast_model,
+    serialize_user_forecast_models,
 )
 from .models import ForecastRun, Transaction
 from .serializers import (
@@ -157,9 +157,17 @@ def _build_overview_payload(user):
             f"Current daily cap is {latest_forecast.metrics['recommended_daily_cap']:.2f} for the active {latest_forecast.planning_period} plan."
         )
     latest_evaluation = latest_forecast.metrics.get("evaluation_metrics") if latest_forecast else None
-    if latest_evaluation and latest_evaluation.get("status") == "ok":
+    latest_mape = latest_evaluation.get("mape") if latest_evaluation else None
+    if latest_evaluation and latest_evaluation.get("status") == "ok" and latest_mape is not None:
+        aggregation_label = (
+            "weekly"
+            if latest_evaluation.get("percentage_aggregation") == "iso_week_sum"
+            else "monthly"
+            if latest_evaluation.get("percentage_aggregation") == "calendar_month_sum"
+            else "aggregated"
+        )
         insight_notes.append(
-            f"Latest holdout metrics: MAE {latest_evaluation['mae']:.2f}, RMSE {latest_evaluation['rmse']:.2f}, WAPE {latest_evaluation['wape'] * 100:.1f}%."
+            f"Latest holdout metrics: MAE {latest_evaluation['mae']:.2f}, RMSE {latest_evaluation['rmse']:.2f}, {aggregation_label} MAPE {latest_mape * 100:.1f}%."
         )
     if not insight_notes:
         insight_notes.append("Import transaction history to unlock spend patterns and planning diagnostics.")
@@ -168,7 +176,8 @@ def _build_overview_payload(user):
         "user": UserSerializer(user).data,
         "transaction_count": len(transactions),
         "latest_forecast": ForecastRunSerializer(latest_forecast).data if latest_forecast else None,
-        "model_state": serialize_user_forecast_model(user),
+        "model_state": serialize_user_forecast_model(user, latest_forecast.planning_period if latest_forecast else "week"),
+        "model_states": serialize_user_forecast_models(user),
         "metrics": {
             "total_spend": float(total_spend.quantize(Decimal("0.01"))),
             "average_transaction": float(average_transaction.quantize(Decimal("0.01"))),
@@ -347,7 +356,7 @@ class ForecastView(APIView):
         horizon_days = resolve_horizon_days(planning_period, payday)
 
         try:
-            projection, model_meta = load_or_train_projection(request.user, horizon_days)
+            projection, model_meta = load_or_train_projection(request.user, planning_period, horizon_days)
         except ForecastModelError as exc:
             return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -364,52 +373,6 @@ class ForecastView(APIView):
     def get(self, request):
         runs = ForecastRun.objects.filter(user=request.user)[:10]
         return Response(ForecastRunSerializer(runs, many=True).data)
-
-
-class AdvisorView(APIView):
-    def post(self, request):
-        question = str(request.data.get("question", "")).strip()
-        if not question:
-            return Response({"detail": "question is required."}, status=status.HTTP_400_BAD_REQUEST)
-
-        forecast_id = request.data.get("forecast_id")
-        forecast = (
-            ForecastRun.objects.filter(id=forecast_id, user=request.user).first()
-            if forecast_id
-            else request.user.forecast_runs.first()
-        )
-        if forecast is None:
-            try:
-                remaining_balance = Decimal(str(request.data.get("remaining_balance")))
-            except (InvalidOperation, TypeError):
-                return Response(
-                    {"detail": "Provide forecast_id or remaining_balance to generate advisor context."},
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
-            planning_period = request.data.get("planning_period", "week")
-            payday = _parse_optional_date(request.data.get("payday"))
-            horizon_days = resolve_horizon_days(planning_period, payday)
-            try:
-                projection, model_meta = load_or_train_projection(request.user, horizon_days)
-            except ForecastModelError as exc:
-                return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
-
-            forecast = build_forecast_with_projection(
-                request.user,
-                remaining_balance,
-                planning_period,
-                payday,
-                projection_override=projection,
-                model_meta=model_meta,
-            )
-
-        return Response(
-            {
-                "forecast_id": forecast.id,
-                "answer": generate_advisor_reply(request.user, forecast, question),
-                "summary": forecast.summary,
-            }
-        )
 
 
 @api_view(["GET"])

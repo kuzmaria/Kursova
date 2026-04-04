@@ -19,6 +19,7 @@ export type EvaluationMetrics = {
   split_method: string;
   train_ratio: number;
   test_ratio: number;
+  percentage_aggregation?: string;
   sample_days: number;
   train_days?: number;
   test_days?: number;
@@ -27,7 +28,7 @@ export type EvaluationMetrics = {
   mae?: number;
   mse?: number;
   rmse?: number;
-  wape?: number;
+  mape?: number;
   minimum_days_required?: number;
 };
 
@@ -75,6 +76,7 @@ export type MonobankAccount = {
 };
 
 export type ForecastModelState = {
+  planning_period: string;
   status: string;
   algorithm: string;
   trained_at: string | null;
@@ -83,6 +85,8 @@ export type ForecastModelState = {
   is_ready: boolean;
   is_training: boolean;
 };
+
+export type ForecastModelStateMap = Record<string, ForecastModelState>;
 
 export type TransactionListResponse = {
   count: number;
@@ -113,6 +117,7 @@ export type OverviewResponse = {
   transaction_count: number;
   latest_forecast: Forecast | null;
   model_state: ForecastModelState;
+  model_states: ForecastModelStateMap;
   metrics: OverviewMetricSet;
   top_categories: Array<{ name: string; total: number }>;
   source_breakdown: Array<{ name: string; value: number }>;
@@ -173,18 +178,34 @@ async function request<T>(path: string, options: RequestInit = {}, token?: strin
     headers.set("Authorization", `Token ${token}`);
   }
 
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers
+    });
+  } catch (error) {
+    const message = error instanceof Error && error.message ? error.message : "Network request failed.";
+    throw new Error(message);
+  }
 
   if (response.status === 204) {
     return null as T;
   }
 
-  const payload = await response.json().catch(() => ({}));
+  const rawText = await response.text();
+  let payload: unknown = {};
+  if (rawText.trim()) {
+    try {
+      payload = JSON.parse(rawText);
+    } catch {
+      payload = rawText.trim();
+    }
+  }
+
   if (!response.ok) {
-    throw new Error(formatErrorMessage(payload));
+    const message = formatErrorMessage(payload);
+    throw new Error(message !== "Request failed." ? message : `Request failed with status ${response.status}.`);
   }
 
   return payload as T;
@@ -256,11 +277,6 @@ export const api = {
     }, token),
   createForecast: (body: Record<string, string>, token: string) =>
     request<Forecast>("/forecast/", {
-      method: "POST",
-      body: JSON.stringify(body)
-    }, token),
-  askAdvisor: (body: Record<string, string | number>, token: string) =>
-    request<{ forecast_id: number; answer: string; summary: string }>("/advisor/", {
       method: "POST",
       body: JSON.stringify(body)
     }, token)

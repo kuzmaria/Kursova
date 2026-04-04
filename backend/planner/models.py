@@ -52,6 +52,10 @@ class ForecastRun(models.Model):
 
 
 class UserForecastModel(models.Model):
+    class PlanningPeriod(models.TextChoices):
+        WEEK = "week", "Week"
+        MONTH = "month", "Month"
+
     class Status(models.TextChoices):
         UNINITIALIZED = "uninitialized", "Uninitialized"
         PENDING = "pending", "Pending"
@@ -59,7 +63,8 @@ class UserForecastModel(models.Model):
         READY = "ready", "Ready"
         FAILED = "failed", "Failed"
 
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="forecast_model")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="forecast_models")
+    planning_period = models.CharField(max_length=16, choices=PlanningPeriod.choices, default=PlanningPeriod.WEEK)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.UNINITIALIZED)
     algorithm = models.CharField(max_length=64, default="xgboost_v1")
     artifact_path = models.CharField(max_length=255, blank=True)
@@ -73,6 +78,12 @@ class UserForecastModel(models.Model):
 
     class Meta:
         ordering = ["-updated_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "planning_period"],
+                name="unique_forecast_model_per_user_period",
+            )
+        ]
 
     def __str__(self) -> str:
-        return f"{self.user} {self.status}"
+        return f"{self.user} {self.planning_period} {self.status}"

@@ -1,6 +1,7 @@
 import base64
 import json
 import threading
+from calendar import monthrange
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
@@ -19,13 +20,17 @@ from .models import Transaction, UserForecastModel
 
 MODEL_VERSION = 2
 MODEL_ALGORITHM = "xgboost_v1"
-LOOKBACK_DAYS = 180
+LOOKBACK_DAYS: int | None = None
 FEATURE_START_INDEX = 7
 MIN_TREE_TRAINING_SAMPLES = 14
 TRAIN_SPLIT_RATIO = 0.8
 MIN_EVALUATION_DAYS = 10
-ACTIVE_TRAINERS: set[int] = set()
+ACTIVE_TRAINERS: set[tuple[int, str]] = set()
 ACTIVE_TRAINERS_LOCK = threading.Lock()
+SUPPORTED_PLANNING_PERIODS = (
+    UserForecastModel.PlanningPeriod.WEEK,
+    UserForecastModel.PlanningPeriod.MONTH,
+)
 
 
 class ForecastModelError(Exception):
@@ -47,19 +52,32 @@ def _quantize(amount: Decimal) -> Decimal:
     return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
-def get_user_forecast_model(user) -> UserForecastModel:
-    state, _ = UserForecastModel.objects.get_or_create(user=user)
+def _normalize_planning_period(planning_period: str) -> str:
+    return (
+        planning_period
+        if planning_period in SUPPORTED_PLANNING_PERIODS
+        else UserForecastModel.PlanningPeriod.WEEK
+    )
+
+
+def get_user_forecast_model(user, planning_period: str) -> UserForecastModel:
+    normalized_period = _normalize_planning_period(planning_period)
+    state, _ = UserForecastModel.objects.get_or_create(user=user, planning_period=normalized_period)
     return state
 
 
-def serialize_user_forecast_model(user) -> dict:
-    state = get_user_forecast_model(user)
+def serialize_user_forecast_model(user, planning_period: str) -> dict:
+    normalized_period = _normalize_planning_period(planning_period)
+    state = get_user_forecast_model(user, normalized_period)
     if state.status == UserForecastModel.Status.FAILED and _has_expense_history(user):
         state.status = UserForecastModel.Status.PENDING
         state.training_started_at = None
         state.save(update_fields=["status", "training_started_at", "updated_at"])
+    if state.status == UserForecastModel.Status.PENDING and _has_expense_history(user):
+        _start_background_training_for_state(state, user.id, normalized_period)
 
     return {
+        "planning_period": normalized_period,
         "status": state.status,
         "algorithm": state.algorithm,
         "evaluation_metrics": state.evaluation_metrics,
@@ -71,14 +89,22 @@ def serialize_user_forecast_model(user) -> dict:
     }
 
 
+def serialize_user_forecast_models(user) -> dict[str, dict]:
+    return {
+        planning_period: serialize_user_forecast_model(user, planning_period)
+        for planning_period in SUPPORTED_PLANNING_PERIODS
+    }
+
+
 def _model_dir() -> Path:
     path = Path(settings.MEDIA_ROOT) / "ml_models"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
 
-def _artifact_path_for_user(user_id: int) -> Path:
-    return _model_dir() / f"user_{user_id}_forecast_model.json"
+def _artifact_path_for_user(user_id: int, planning_period: str) -> Path:
+    normalized_period = _normalize_planning_period(planning_period)
+    return _model_dir() / f"user_{user_id}_{normalized_period}_forecast_model.json"
 
 
 def _expense_transactions(user):
@@ -95,65 +121,72 @@ def _has_expense_history(user) -> bool:
     return _expense_transactions(user).exists()
 
 
-def mark_user_model_for_retraining(user) -> None:
-    state = get_user_forecast_model(user)
-    signature = current_training_signature(user)
-
-    if not _has_expense_history(user):
-        state.status = UserForecastModel.Status.UNINITIALIZED
-        state.data_signature = ""
-        state.artifact_path = ""
-        state.evaluation_metrics = {}
-        state.trained_at = None
-        state.training_started_at = None
-        state.last_error = ""
-        state.save(
-            update_fields=[
-                "status",
-                "data_signature",
-                "artifact_path",
-                "evaluation_metrics",
-                "trained_at",
-                "training_started_at",
-                "last_error",
-                "updated_at",
-            ]
-        )
-        return
-
-    if state.status == UserForecastModel.Status.READY and state.artifact_path and state.data_signature != signature:
+def _start_background_training_for_state(state: UserForecastModel, user_id: int, planning_period: str) -> None:
+    if state.status != UserForecastModel.Status.TRAINING:
         state.status = UserForecastModel.Status.TRAINING
         state.training_started_at = timezone.now()
         state.last_error = ""
         state.save(update_fields=["status", "training_started_at", "last_error", "updated_at"])
-        schedule_background_training(user.id)
-        return
-
-    if state.status != UserForecastModel.Status.TRAINING:
-        state.status = UserForecastModel.Status.PENDING
-        state.data_signature = signature
-        state.last_error = ""
-        state.save(update_fields=["status", "data_signature", "last_error", "updated_at"])
+    schedule_background_training(user_id, planning_period)
 
 
-def schedule_background_training(user_id: int) -> bool:
+def mark_user_model_for_retraining(user) -> None:
+    signature = current_training_signature(user)
+
+    for planning_period in SUPPORTED_PLANNING_PERIODS:
+        state = get_user_forecast_model(user, planning_period)
+
+        if not _has_expense_history(user):
+            state.status = UserForecastModel.Status.UNINITIALIZED
+            state.data_signature = ""
+            state.artifact_path = ""
+            state.evaluation_metrics = {}
+            state.trained_at = None
+            state.training_started_at = None
+            state.last_error = ""
+            state.save(
+                update_fields=[
+                    "status",
+                    "data_signature",
+                    "artifact_path",
+                    "evaluation_metrics",
+                    "trained_at",
+                    "training_started_at",
+                    "last_error",
+                    "updated_at",
+                ]
+            )
+            continue
+
+        if state.status == UserForecastModel.Status.READY and state.artifact_path and state.data_signature != signature:
+            _start_background_training_for_state(state, user.id, planning_period)
+            continue
+
+        if state.status != UserForecastModel.Status.TRAINING:
+            state.data_signature = signature
+            state.save(update_fields=["data_signature", "updated_at"])
+            _start_background_training_for_state(state, user.id, planning_period)
+
+
+def schedule_background_training(user_id: int, planning_period: str) -> bool:
+    trainer_key = (user_id, _normalize_planning_period(planning_period))
     with ACTIVE_TRAINERS_LOCK:
-        if user_id in ACTIVE_TRAINERS:
+        if trainer_key in ACTIVE_TRAINERS:
             return False
-        ACTIVE_TRAINERS.add(user_id)
+        ACTIVE_TRAINERS.add(trainer_key)
 
-    worker = threading.Thread(target=_background_train_user_model, args=(user_id,), daemon=True)
+    worker = threading.Thread(target=_background_train_user_model, args=(user_id, trainer_key[1]), daemon=True)
     worker.start()
     return True
 
 
-def _background_train_user_model(user_id: int) -> None:
+def _background_train_user_model(user_id: int, planning_period: str) -> None:
     try:
-        train_user_model_sync(user_id)
+        train_user_model_sync(user_id, planning_period)
     finally:
         close_old_connections()
         with ACTIVE_TRAINERS_LOCK:
-            ACTIVE_TRAINERS.discard(user_id)
+            ACTIVE_TRAINERS.discard((user_id, planning_period))
 
 
 def _aggregate_daily_category_spend(user) -> tuple[dict[str, list[float]], date]:
@@ -162,7 +195,11 @@ def _aggregate_daily_category_spend(user) -> tuple[dict[str, list[float]], date]
         raise ForecastModelError("Import expense transactions before training the personal model.")
 
     last_date = transactions[-1].booked_at
-    first_visible_date = max(transactions[0].booked_at, last_date - timedelta(days=LOOKBACK_DAYS - 1))
+    first_visible_date = (
+        max(transactions[0].booked_at, last_date - timedelta(days=LOOKBACK_DAYS - 1))
+        if LOOKBACK_DAYS is not None
+        else transactions[0].booked_at
+    )
     categories = sorted({transaction.category or "Uncategorized" for transaction in transactions if transaction.booked_at >= first_visible_date})
     by_day_category: dict[date, dict[str, Decimal]] = defaultdict(lambda: defaultdict(lambda: Decimal("0")))
 
@@ -196,11 +233,27 @@ def _weekday_means(series: list[float], start_date: date) -> list[float]:
     return [_mean(bucket) for bucket in buckets]
 
 
-def _build_features(history: list[float], next_date: date) -> list[float]:
+def _build_features(history: list[float], next_date: date, planning_period: str) -> list[float]:
     lag1 = history[-1] if history else 0.0
     lag7 = history[-7] if len(history) >= 7 else _mean(history)
     roll3 = _mean(history[-3:]) if history else 0.0
     roll7 = _mean(history[-7:]) if history else 0.0
+    normalized_period = _normalize_planning_period(planning_period)
+    if normalized_period == UserForecastModel.PlanningPeriod.MONTH:
+        days_in_month = monthrange(next_date.year, next_date.month)[1]
+        days_to_month_end = days_in_month - next_date.day
+        return [
+            1.0,
+            lag1,
+            lag7,
+            roll3,
+            roll7,
+            next_date.day / days_in_month,
+            days_to_month_end / max(days_in_month - 1, 1),
+            1.0 if next_date.day <= 3 else 0.0,
+            1.0 if days_to_month_end <= 2 else 0.0,
+        ]
+
     return [
         1.0,
         lag1,
@@ -223,21 +276,23 @@ def _deserialize_booster(model_b64: str):
     return booster
 
 
-def _fit_category_model(series: list[float], start_date: date) -> dict:
+def _fit_category_model(series: list[float], start_date: date, planning_period: str) -> dict:
     weekday_means = _weekday_means(series, start_date)
     global_mean = _mean(series[-14:] if len(series) >= 14 else series)
     recent_history = series[-14:] if len(series) >= 14 else series[:]
+    normalized_period = _normalize_planning_period(planning_period)
 
     samples: list[list[float]] = []
     targets: list[float] = []
     for index in range(FEATURE_START_INDEX, len(series)):
         history = series[:index]
-        samples.append(_build_features(history, start_date + timedelta(days=index)))
+        samples.append(_build_features(history, start_date + timedelta(days=index), normalized_period))
         targets.append(series[index])
 
     if len(samples) < MIN_TREE_TRAINING_SAMPLES:
         return {
             "strategy": "moving_average",
+            "planning_period": normalized_period,
             "weekday_means": weekday_means,
             "global_mean": global_mean,
             "recent_history": recent_history,
@@ -260,6 +315,7 @@ def _fit_category_model(series: list[float], start_date: date) -> dict:
 
     return {
         "strategy": "xgboost",
+        "planning_period": normalized_period,
         "model_b64": _serialize_booster(model.get_booster()),
         "weekday_means": weekday_means,
         "global_mean": global_mean,
@@ -267,9 +323,11 @@ def _fit_category_model(series: list[float], start_date: date) -> dict:
     }
 
 
-def _fit_models_for_series_map(series_by_category: dict[str, list[float]], start_date: date) -> dict[str, dict]:
+def _fit_models_for_series_map(
+    series_by_category: dict[str, list[float]], start_date: date, planning_period: str
+) -> dict[str, dict]:
     return {
-        category: _fit_category_model(series, start_date)
+        category: _fit_category_model(series, start_date, planning_period)
         for category, series in series_by_category.items()
         if any(value > 0 for value in series)
     }
@@ -305,12 +363,12 @@ def _predict_next_value(spec: dict, history: list[float], next_date: date) -> fl
             spec["_booster"] = booster
 
         xgb = _get_xgboost()
-        features = _build_features(history, next_date)
+        features = _build_features(history, next_date, spec.get("planning_period", UserForecastModel.PlanningPeriod.WEEK))
         predicted = float(booster.predict(xgb.DMatrix([features]))[0])
         return max(0.0, (predicted * 0.9) + (weekday_mean * 0.1))
 
     if strategy == "ridge":
-        features = _build_features(history, next_date)
+        features = _build_features(history, next_date, spec.get("planning_period", UserForecastModel.PlanningPeriod.WEEK))
         predicted = sum(weight * value for weight, value in zip(spec.get("coefficients", []), features, strict=False))
         return max(0.0, (predicted * 0.85) + (weekday_mean * 0.15))
 
@@ -321,7 +379,40 @@ def _safe_divide(numerator: float, denominator: float) -> float:
     return numerator / denominator if denominator else 0.0
 
 
-def _evaluation_metrics_need_refresh(evaluation_metrics: dict) -> bool:
+def _mean_absolute_percentage_error(actual_values: list[float], predicted_values: list[float]) -> float:
+    percentage_errors = [
+        abs(predicted - actual) / abs(actual)
+        for predicted, actual in zip(predicted_values, actual_values, strict=False)
+        if actual != 0
+    ]
+    return _safe_divide(sum(percentage_errors), len(percentage_errors))
+
+
+def _percentage_aggregation_key(planning_period: str) -> str:
+    normalized_period = _normalize_planning_period(planning_period)
+    if normalized_period == UserForecastModel.PlanningPeriod.WEEK:
+        return "iso_week_sum"
+    return "calendar_month_sum"
+
+
+def _aggregate_daily_series_for_percentage_metric(
+    values: list[float], start_date: date, planning_period: str
+) -> list[float]:
+    totals: dict[tuple[int, int], float] = defaultdict(float)
+    aggregation_key = _percentage_aggregation_key(planning_period)
+
+    for offset, value in enumerate(values):
+        current_date = start_date + timedelta(days=offset)
+        if aggregation_key == "iso_week_sum":
+            iso_year, iso_week, _ = current_date.isocalendar()
+            totals[(iso_year, iso_week)] += float(value)
+        else:
+            totals[(current_date.year, current_date.month)] += float(value)
+
+    return [totals[key] for key in sorted(totals)]
+
+
+def _evaluation_metrics_need_refresh(evaluation_metrics: dict, planning_period: str) -> bool:
     if not evaluation_metrics:
         return True
     if "confidence_score" in evaluation_metrics or any(str(key).startswith("horizon_") for key in evaluation_metrics):
@@ -342,9 +433,13 @@ def _evaluation_metrics_need_refresh(evaluation_metrics: dict) -> bool:
             "mae",
             "mse",
             "rmse",
-            "wape",
+            "mape",
+            "percentage_aggregation",
         }
-        return not required_keys.issubset(evaluation_metrics)
+        return (
+            not required_keys.issubset(evaluation_metrics)
+            or evaluation_metrics.get("percentage_aggregation") != _percentage_aggregation_key(planning_period)
+        )
 
     if status == "insufficient_data":
         required_keys = {"status", "split_method", "train_ratio", "test_ratio", "sample_days", "minimum_days_required"}
@@ -353,7 +448,7 @@ def _evaluation_metrics_need_refresh(evaluation_metrics: dict) -> bool:
     return True
 
 
-def _evaluate_models(series_by_category: dict[str, list[float]], first_date: date) -> dict:
+def _evaluate_models(series_by_category: dict[str, list[float]], first_date: date, planning_period: str) -> dict:
     if not series_by_category:
         return {
             "status": "insufficient_data",
@@ -408,7 +503,7 @@ def _evaluate_models(series_by_category: dict[str, list[float]], first_date: dat
             "minimum_days_required": max(MIN_EVALUATION_DAYS, FEATURE_START_INDEX + 2),
         }
 
-    models = _fit_models_for_series_map(train_series_by_category, first_date)
+    models = _fit_models_for_series_map(train_series_by_category, first_date, planning_period)
     predicted_daily = [0.0 for _ in range(test_days)]
     for spec in models.values():
         category_daily = _predict_category_daily(spec, train_end_date, test_days)
@@ -421,13 +516,19 @@ def _evaluate_models(series_by_category: dict[str, list[float]], first_date: dat
     mae = mean_absolute_error(actual_daily, predicted_daily)
     mse = mean_squared_error(actual_daily, predicted_daily)
     rmse = mse ** 0.5
-    wape = _safe_divide(abs_error, actual_total)
+    test_start_date = train_end_date + timedelta(days=1)
+    aggregated_actual = _aggregate_daily_series_for_percentage_metric(actual_daily, test_start_date, planning_period)
+    aggregated_predicted = _aggregate_daily_series_for_percentage_metric(
+        predicted_daily, test_start_date, planning_period
+    )
+    mape = _mean_absolute_percentage_error(aggregated_actual, aggregated_predicted)
 
     return {
         "status": "ok",
         "split_method": "chronological_holdout",
         "train_ratio": TRAIN_SPLIT_RATIO,
         "test_ratio": 1 - TRAIN_SPLIT_RATIO,
+        "percentage_aggregation": _percentage_aggregation_key(planning_period),
         "sample_days": total_days,
         "train_days": train_days,
         "test_days": test_days,
@@ -436,14 +537,15 @@ def _evaluate_models(series_by_category: dict[str, list[float]], first_date: dat
         "mae": round(mae, 2),
         "mse": round(mse, 2),
         "rmse": round(rmse, 2),
-        "wape": round(wape, 4),
+        "mape": round(mape, 4),
     }
 
 
-def train_user_model_sync(user_id: int) -> UserForecastModel:
+def train_user_model_sync(user_id: int, planning_period: str) -> UserForecastModel:
     user_model = get_user_model()
     user = user_model.objects.get(pk=user_id)
-    state = get_user_forecast_model(user)
+    normalized_period = _normalize_planning_period(planning_period)
+    state = get_user_forecast_model(user, normalized_period)
     signature = current_training_signature(user)
 
     if not _has_expense_history(user):
@@ -477,12 +579,13 @@ def train_user_model_sync(user_id: int) -> UserForecastModel:
     try:
         series_by_category, last_observation_date = _aggregate_daily_category_spend(user)
         first_date = last_observation_date - timedelta(days=max(len(series) for series in series_by_category.values()) - 1)
-        categories = _fit_models_for_series_map(series_by_category, first_date)
-        evaluation_metrics = _evaluate_models(series_by_category, first_date)
-        artifact_path = _artifact_path_for_user(user.id)
+        categories = _fit_models_for_series_map(series_by_category, first_date, normalized_period)
+        evaluation_metrics = _evaluate_models(series_by_category, first_date, normalized_period)
+        artifact_path = _artifact_path_for_user(user.id, normalized_period)
         artifact = {
             "version": MODEL_VERSION,
             "algorithm": MODEL_ALGORITHM,
+            "planning_period": normalized_period,
             "user_id": user.id,
             "trained_at": timezone.now().isoformat(),
             "data_signature": signature,
@@ -544,30 +647,47 @@ def _predict_category_total(spec: dict, last_observation_date: date, horizon_day
     return _quantize(total)
 
 
-def load_or_train_projection(user, horizon_days: int) -> tuple[dict[str, Decimal], dict]:
-    state = get_user_forecast_model(user)
+def load_or_train_projection(user, planning_period: str, horizon_days: int) -> tuple[dict[str, Decimal], dict]:
+    normalized_period = _normalize_planning_period(planning_period)
+    state = get_user_forecast_model(user, normalized_period)
     signature = current_training_signature(user)
 
     if not _has_expense_history(user):
         raise ForecastModelError("Import expense transactions before requesting a forecast.")
 
     if state.status == UserForecastModel.Status.TRAINING:
-        raise ForecastModelError("Your personal ML model is still retraining after new data import. Forecast will be available when training finishes.")
+        raise ForecastModelError(
+            f"Your personal {normalized_period} ML model is still retraining after new data import. Forecast will be available when training finishes."
+        )
+
+    if state.status == UserForecastModel.Status.PENDING:
+        _start_background_training_for_state(state, user.id, normalized_period)
+        raise ForecastModelError(
+            f"Your personal {normalized_period} ML model is queued for retraining. Forecast will be available when training finishes."
+        )
+
+    if state.status == UserForecastModel.Status.FAILED:
+        _start_background_training_for_state(state, user.id, normalized_period)
+        raise ForecastModelError(
+            f"The personal {normalized_period} ML model is rebuilding after the previous failed run. Forecast will be available when training finishes."
+        )
 
     if state.status == UserForecastModel.Status.READY and state.data_signature != signature:
-        schedule_background_training(user.id)
-        raise ForecastModelError("New data is being incorporated into your personal ML model. Forecast is locked until retraining finishes.")
+        _start_background_training_for_state(state, user.id, normalized_period)
+        raise ForecastModelError(
+            f"New data is being incorporated into your personal {normalized_period} ML model. Forecast is locked until retraining finishes."
+        )
 
     # One-time recovery for old algorithm versions and legacy evaluation payloads.
     if state.status == UserForecastModel.Status.READY and (
         state.algorithm != MODEL_ALGORITHM
-        or _evaluation_metrics_need_refresh(state.evaluation_metrics)
+        or _evaluation_metrics_need_refresh(state.evaluation_metrics, normalized_period)
     ):
-        train_user_model_sync(user.id)
+        train_user_model_sync(user.id, normalized_period)
         state.refresh_from_db()
 
     if state.status != UserForecastModel.Status.READY or not state.artifact_path:
-        train_user_model_sync(user.id)
+        train_user_model_sync(user.id, normalized_period)
         state.refresh_from_db()
 
     artifact = _load_artifact(state)
@@ -579,6 +699,7 @@ def load_or_train_projection(user, horizon_days: int) -> tuple[dict[str, Decimal
     projection = {category: total for category, total in projection.items() if total > 0}
     return projection, {
         "algorithm": artifact.get("algorithm", MODEL_ALGORITHM),
+        "planning_period": artifact.get("planning_period", normalized_period),
         "trained_at": artifact.get("trained_at"),
         "evaluation_metrics": state.evaluation_metrics,
     }
