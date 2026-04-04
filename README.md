@@ -68,7 +68,6 @@ ai-budget-optimizer/
 |   |-- sample-transactions-minimal.csv      # Minimal import sample
 |   `-- sample-transactions-iso.csv          # ISO date format sample
 |-- README.md
-`-- README_example.md
 ```
 
 ---
@@ -181,10 +180,9 @@ Import notes:
 
 ### 2. Installation
 
-2.1. Clone the repository:
+2.1. Go to root directory:
 
 ```bash
-git clone <your-repository-url>
 cd ai-budget-optimizer
 ```
 
@@ -298,7 +296,5 @@ http://127.0.0.1:5173/
 - **React**
 - **TypeScript**
 - **Vite**
-- **Recharts**
-- **Motion**
 
 ---
